@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC 0 → 650+ Master Hub — Lộ trình, Ngữ pháp, Từ vựng & Nhật ký Học tập</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col lg:flex-row selection:bg-indigo-200 dark:selection:bg-indigo-900">
+
+    <!-- ==================== SIDEBAR (DESKTOP) ==================== -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 fixed inset-y-0 left-0 z-30">
+        <!-- Brand Header -->
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight leading-tight">TOEIC 0 → 650+</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Lộ trình Toàn diện & Nhật ký</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" id="desktop-nav">
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                <span>Tổng quan & Mục tiêu</span>
+            </button>
+            <button onclick="switchTab('parts')" data-tab="parts" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                <i class="fa-solid fa-layer-group w-5 text-center"></i>
+                <span>Luyện theo Part (1–7)</span>
+            </button>
+            <button onclick="switchTab('topics')" data-tab="topics" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                <i class="fa-solid fa-book-open w-5 text-center"></i>
+                <span>Chủ đề & Từ vựng 650+</span>
+            </button>
+            <button onclick="switchTab('tests')" data-tab="tests" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                <i class="fa-solid fa-file-signature w-5 text-center"></i>
+                <span>Phòng Test & Chấm điểm</span>
+            </button>
+            <button onclick="switchTab('logs')" data-tab="logs" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+                <span>Nhật ký thao tác</span>
+                <span id="sidebar-log-count" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 font-bold">0</span>
+            </button>
+            <button onclick="switchTab('sync')" data-tab="sync" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i>
+                <span>GitHub & Google Script</span>
+            </button>
+        </nav>
+
+        <!-- Sidebar Footer: Sync Status & Theme -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                    <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="sync-status-text" class="font-medium text-slate-600 dark:text-slate-300">Lưu cục bộ (Local)</span>
+                </div>
+                <button onclick="switchTab('sync')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Cài đặt</button>
+            </div>
+            <button onclick="toggleDarkMode()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <i id="theme-icon-desktop" class="fa-solid fa-moon"></i>
+                <span id="theme-text-desktop">Chế độ tối</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MOBILE TOP HEADER ==================== -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-base leading-tight">TOEIC 0 → 650+</h1>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Lộ trình Toàn diện & Nhật ký</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300" aria-label="Đổi giao diện">
+                <i id="theme-icon-mobile" class="fa-solid fa-moon"></i>
+            </button>
+            <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
+        <div onclick="toggleMobileMenu()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-900 p-5 shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                <span class="font-bold text-base">Danh mục ôn luyện</span>
+                <button onclick="toggleMobileMenu()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="mt-4 space-y-1.5 flex-1">
+                <button onclick="switchTab('dashboard'); toggleMobileMenu();" data-tab="dashboard" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i> Tổng quan & Mục tiêu
+                </button>
+                <button onclick="switchTab('parts'); toggleMobileMenu();" data-tab="parts" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                    <i class="fa-solid fa-layer-group w-5 text-center"></i> Luyện theo Part (1–7)
+                </button>
+                <button onclick="switchTab('topics'); toggleMobileMenu();" data-tab="topics" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                    <i class="fa-solid fa-book-open w-5 text-center"></i> Chủ đề & Từ vựng 650+
+                </button>
+                <button onclick="switchTab('tests'); toggleMobileMenu();" data-tab="tests" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                    <i class="fa-solid fa-file-signature w-5 text-center"></i> Phòng Test & Chấm điểm
+                </button>
+                <button onclick="switchTab('logs'); toggleMobileMenu();" data-tab="logs" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                    <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Nhật ký thao tác
+                </button>
+                <button onclick="switchTab('sync'); toggleMobileMenu();" data-tab="sync" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                    <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i> GitHub & Google Script
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 lg:ml-72 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-full overflow-x-hidden">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- ========================================================== -->
+            <!-- VIEW 1: DASHBOARD (TỔNG QUAN & MỤC TIÊU 650+)              -->
+            <!-- ========================================================== -->
+            <section id="view-dashboard" class="view-section space-y-6">
+                <!-- Hero Banner -->
+                <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-xl">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 backdrop-blur">
+                                <i class="fa-solid fa-bullseye"></i> Lộ trình từ Mất gốc 0 → 650+ (L ≥ 350 | R ≥ 300)
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hệ thống tự học TOEIC 0–650+ mỗi ngày</h2>
+                            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                                Bao trọn <strong>14 chuyên đề Ngữ pháp cốt lõi, 200 Từ vựng theo 12 chủ đề chuẩn ETS/Barron's & 8 bộ đề Test (70 câu)</strong> chia theo từng chặng điểm. Mọi thao tác học đều tự động ghi nhật ký.
+                            </p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 min-w-[200px] text-center">
+                            <p class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Điểm dự kiến hiện tại</p>
+                            <div class="flex items-baseline justify-center gap-1 mt-1">
+                                <span id="dash-est-score" class="text-4xl font-extrabold">100</span>
+                                <span class="text-sm text-indigo-200 font-semibold">/ 990</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2 mt-3 overflow-hidden">
+                                <div id="dash-score-bar" class="bg-emerald-400 h-2 rounded-full transition-all duration-500" style="width: 15%"></div>
+                            </div>
+                            <p id="dash-score-gap" class="text-xs text-indigo-100 mt-2 font-medium">Bắt đầu từ chặng 0–350</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Key Metric Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Chuỗi ngày học</span>
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-fire"></i></span>
+                        </div>
+                        <p class="text-2xl font-extrabold"><span id="dash-streak">1</span> <span class="text-sm font-medium text-slate-500">ngày</span></p>
+                        <p class="text-xs text-slate-400 mt-1">Duy trì tối thiểu 30–45p/ngày</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Từ vựng đã thuộc</span>
+                            <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-check-double"></i></span>
+                        </div>
+                        <p class="text-2xl font-extrabold"><span id="dash-vocab-count">0</span><span class="text-sm font-medium text-slate-400" id="dash-vocab-total">/200</span></p>
+                        <p class="text-xs text-slate-400 mt-1">12 chủ đề từ 0 đến 650+</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ngữ pháp & Bài Test</span>
+                            <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-file-pen"></i></span>
+                        </div>
+                        <p class="text-2xl font-extrabold"><span id="dash-grammar-count">0</span><span class="text-sm font-medium text-slate-400">/14</span> • <span id="dash-test-count">0</span> <span class="text-xs font-medium text-slate-400">test</span></p>
+                        <p class="text-xs text-slate-400 mt-1">Độ chính xác TB: <strong id="dash-avg-acc" class="text-indigo-600 dark:text-indigo-400">0%</strong></p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Thao tác đã ghi</span>
+                            <span class="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
+                        </div>
+                        <p class="text-2xl font-extrabold" id="dash-log-count">0</p>
+                        <p class="text-xs text-slate-400 mt-1">Tự động lưu lịch sử</p>
+                    </div>
+                </div>
+
+                <!-- 3-Stage Roadmap: 0 -> 350 -> 500 -> 650+ -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-route text-indigo-600 mr-2"></i>Lộ trình chinh phục từ 0 → 650+ (3 Chặng chuẩn)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Học chắc từng chặng: xây gốc ngữ pháp & từ vựng trước khi luyện đề nâng cao.</p>
+                        </div>
+                    </div>
+                    <div id="roadmap-stages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Two Column Layout: Daily Checklist & 650+ Blueprint -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Daily Checklist -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-lg">Nhiệm vụ ôn luyện hôm nay</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400" id="today-date-label">Hôm nay</p>
+                            </div>
+                            <span id="daily-progress-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">0/5 hoàn thành</span>
+                        </div>
+                        <div id="daily-checklist-container" class="space-y-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- 650+ Strategy Matrix -->
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">Chiến thuật phân bổ điểm 650+</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Theo thống kê đề thi thật ETS (200 câu / 120 phút)</p>
+                            <div class="space-y-3 text-sm">
+                                <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50">
+                                    <div class="flex justify-between font-bold text-indigo-700 dark:text-indigo-300">
+                                        <span><i class="fa-solid fa-headphones mr-1.5"></i>Listening (Target: 350–380đ)</span>
+                                        <span>≥ 68/100 câu</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Ăn chắc Part 1 (5/6), Part 2 (20/25). Part 3 & 4 nắm từ khóa hỏi What/Where/Who (≥ 43/69).</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50">
+                                    <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-300">
+                                        <span><i class="fa-solid fa-book-reader mr-1.5"></i>Reading (Target: 300–320đ)</span>
+                                        <span>≥ 62/100 câu</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tối ưu Part 5 (23/30 câu trong 12 phút), Part 6 (11/16 câu trong 8 phút), dồn 55 phút cho Part 7 (≥ 28/54).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                            <button onclick="switchTab('tests')" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors text-center">
+                                <i class="fa-solid fa-play mr-1.5"></i>Làm Mini-Test ngay
+                            </button>
+                            <button onclick="switchTab('topics')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition-colors text-center">
+                                <i class="fa-solid fa-bolt mr-1.5"></i>Ôn Flashcard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Preview -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg">Hoạt động gần nhất</h3>
+                        <button onclick="switchTab('logs')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Xem toàn bộ nhật ký →</button>
+                    </div>
+                    <div id="dash-recent-logs" class="space-y-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW 2: LUYỆN THEO PART (1–7)                              -->
+            <!-- ========================================================== -->
+            <section id="view-parts" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold tracking-tight">Chiến thuật & Luyện theo từng Part (1–7)</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tổng hợp mẹo làm bài, bẫy ETS thường gặp và chỉ tiêu câu đúng cho mục tiêu TOEIC 650+.</p>
+                    </div>
+                    <div class="flex gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start">
+                        <button onclick="filterParts('all')" data-filter="all" class="part-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tất cả (7)</button>
+                        <button onclick="filterParts('listening')" data-filter="listening" class="part-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Listening (1–4)</button>
+                        <button onclick="filterParts('reading')" data-filter="reading" class="part-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Reading (5–7)</button>
+                    </div>
+                </div>
+
+                <div id="parts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW 3: CHỦ ĐỀ, TỪ VỰNG & NGỮ PHÁP 0 -> 650+               -->
+            <!-- ========================================================== -->
+            <section id="view-topics" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold tracking-tight">Kho Từ vựng & Ngữ pháp Toàn diện (0 → 650+)</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">200 từ vựng cốt lõi theo 12 chủ đề ETS/Barron's (có phát âm & ví dụ dịch) và toàn bộ 14 chuyên đề ngữ pháp cần học.</p>
+                    </div>
+                    <div class="flex gap-2 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start">
+                        <button onclick="switchTopicSubTab('vocab')" id="subtab-vocab" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-colors">
+                            <i class="fa-solid fa-book mr-1.5"></i>Từ vựng (200 từ)
+                        </button>
+                        <button onclick="switchTopicSubTab('grammar')" id="subtab-grammar" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">
+                            <i class="fa-solid fa-spell-check mr-1.5"></i>Ngữ pháp (14 chuyên đề)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-view: Vocabulary Flashcards -->
+                <div id="topic-vocab-panel" class="space-y-4">
+                    <!-- Controls: Search, Level Filter, Status Filter, Flashcard Quiz Mode -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
+                        <div class="relative flex-1 min-w-[200px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="vocab-search-input" oninput="renderVocabSection()" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="flex flex-wrap gap-1.5" id="vocab-level-pills">
+                            <!-- Populated by JS -->
+                        </div>
+                        <select id="vocab-status-filter" onchange="selectVocabStatus(this.value)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="ALL">Mọi trạng thái</option>
+                            <option value="UNMASTERED">Chưa thuộc</option>
+                            <option value="MASTERED">Đã thuộc</option>
+                        </select>
+                        <button onclick="toggleVocabQuizMode()" id="btn-vocab-quiz-mode" class="px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye-slash"></i> <span>Chế độ Ẩn nghĩa (Tự dò)</span>
+                        </button>
+                    </div>
+
+                    <!-- Category Pills -->
+                    <div class="flex flex-wrap gap-2" id="vocab-category-pills">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                        <span id="vocab-result-count">Đang hiển thị 200 từ</span>
+                        <span>Nhấn vào biểu tượng loa để nghe phát âm tiếng Anh chuẩn</span>
+                    </div>
+
+                    <!-- Flashcards Grid -->
+                    <div id="vocab-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Sub-view: Grammar Guides -->
+                <div id="topic-grammar-panel" class="hidden space-y-5">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Lọc theo chặng mục tiêu:</span>
+                        <div class="flex flex-wrap gap-2" id="grammar-level-pills">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div id="grammar-modules-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW 4: PHÒNG TEST & CHẤM ĐIỂM                             -->
+            <!-- ========================================================== -->
+            <section id="view-tests" class="view-section hidden space-y-6">
+                <!-- Test Selector Screen -->
+                <div id="test-selector-screen" class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-extrabold tracking-tight">Phòng Test & Đánh giá Năng lực (0 → 650+)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">8 bộ đề chia rõ từng chặng điểm từ mất gốc tới 650+. Có đồng hồ đếm ngược, Audio Listening và giải thích chi tiết.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start" id="test-level-pills">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div id="test-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Test History -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="font-bold text-base mb-4"><i class="fa-solid fa-trophy text-amber-500 mr-2"></i>Lịch sử điểm bài Test</h3>
+                        <div id="test-history-list" class="space-y-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Quiz Screen -->
+                <div id="test-active-screen" class="hidden space-y-5">
+                    <!-- Sticky Quiz Top Bar -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-16 lg:top-4 z-20">
+                        <div>
+                            <span id="active-test-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">TEST</span>
+                            <h3 id="active-test-title" class="font-bold text-base sm:text-lg mt-1">Tên bài test</h3>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono font-bold text-sm flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i>
+                                <span id="test-timer">10:00</span>
+                            </div>
+                            <button onclick="confirmExitTest()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Thoát</button>
+                            <button id="btn-submit-test" onclick="submitActiveTest()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow">Nộp bài</button>
+                        </div>
+                    </div>
+
+                    <!-- Result Summary Banner (Hidden until submitted) -->
+                    <div id="test-result-banner" class="hidden rounded-2xl p-6 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase font-bold tracking-wider text-emerald-100">Kết quả bài làm</p>
+                                <h4 class="text-2xl font-extrabold mt-1">Đúng <span id="res-correct">0</span>/<span id="res-total">0</span> câu (<span id="res-percent">0%</span>)</h4>
+                                <p id="res-feedback" class="text-sm text-emerald-50 mt-1">Nhận xét chi tiết...</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="backToTestSelector()" class="px-4 py-2.5 rounded-xl bg-white text-emerald-700 font-bold text-xs shadow hover:bg-emerald-50">Về danh sách Test</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Questions Container -->
+                    <div id="test-questions-container" class="space-y-5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW 5: NHẬT KÝ THAO TÁC (ACTIVITY LOGS)                   -->
+            <!-- ========================================================== -->
+            <section id="view-logs" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold tracking-tight">Nhật ký thao tác học tập</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Mọi hành động (làm test, đánh dấu từ vựng, ôn Part, tick nhiệm vụ ngày) đều được ghi dấu thời gian đầy đủ.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportLogsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-csv"></i> Xuất CSV (Excel)
+                        </button>
+                        <button onclick="exportFullBackupJSON()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-download"></i> Sao lưu JSON
+                        </button>
+                        <label class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i> Khôi phục JSON
+                            <input type="file" accept=".json" onchange="importFullBackupJSON(event)" class="hidden">
+                        </label>
+                        <button onclick="askClearLogs()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i> Xóa log
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Lọc theo loại:</span>
+                    <select id="log-filter-type" onchange="renderLogsTable()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ALL">Tất cả thao tác</option>
+                        <option value="TEST">Làm bài Test</option>
+                        <option value="PART">Ôn luyện Part 1–7</option>
+                        <option value="VOCAB">Học Từ vựng</option>
+                        <option value="GRAMMAR">Ôn Ngữ pháp</option>
+                        <option value="DAILY">Nhiệm vụ hàng ngày</option>
+                        <option value="SYSTEM">Hệ thống & Đồng bộ</option>
+                    </select>
+                    <input type="text" id="log-search-input" oninput="renderLogsTable()" placeholder="Tìm kiếm nội dung thao tác..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <!-- Logs Table -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <th class="py-3.5 px-4 font-bold">Thời gian</th>
+                                    <th class="py-3.5 px-4 font-bold">Loại</th>
+                                    <th class="py-3.5 px-4 font-bold">Danh mục</th>
+                                    <th class="py-3.5 px-4 font-bold">Chi tiết thao tác</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Đồng bộ Sheet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- VIEW 6: GITHUB PAGES vs GOOGLE APPS SCRIPT SYNC            -->
+            <!-- ========================================================== -->
+            <section id="view-sync" class="view-section hidden space-y-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold tracking-tight">Triển khai: GitHub Pages & Google Apps Script</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Giải đáp kiến trúc lưu trữ và kết nối trực tiếp trang web này với Google Sheets của bạn.</p>
+                </div>
+
+                <!-- Comparison Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 flex items-center justify-center mb-3">
+                            <i class="fa-brands fa-github text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-base">Chỉ dùng GitHub Pages</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                            <strong>Ưu:</strong> Miễn phí, tốc độ tải cực nhanh, giao diện mượt, dùng trên điện thoại rất tiện.<br>
+                            <strong>Nhược:</strong> Là web tĩnh (Static), dữ liệu chỉ lưu trong <code>localStorage</code> của trình duyệt. Đổi máy hoặc xóa cache sẽ mất lịch sử nếu không xuất file JSON.
+                        </p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-table text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-base">Chỉ dùng Google Apps Script</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                            <strong>Ưu:</strong> Ghi log thẳng vào Google Sheets, lưu vĩnh viễn trên Google Drive, xem được từ mọi thiết bị.<br>
+                            <strong>Nhược:</strong> Giao diện HTML chạy qua <code>HtmlService</code> của Google bị bọc trong iframe, tải chậm hơn và có thanh cảnh báo phía trên.
+                        </p>
+                    </div>
+                    <div class="bg-indigo-50 dark:bg-indigo-950/50 rounded-2xl p-5 border-2 border-indigo-500 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base text-indigo-900 dark:text-indigo-200">Kết hợp cả 2 (Khuyên dùng!)</h3>
+                        </div>
+                        <p class="text-xs text-indigo-800 dark:text-indigo-300 mt-1.5 leading-relaxed">
+                            <strong>Up giao diện web này lên GitHub Pages</strong> để học siêu mượt, đồng thời <strong>dán URL Google Apps Script bên dưới</strong> làm backend nhận log. Mỗi thao tác sẽ tự bắn thẳng vào Google Sheets của bạn!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Google Apps Script Connector Form -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-plug text-indigo-600"></i> Kết nối Google Apps Script Webhook
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Dán đường dẫn Web App URL (kết thúc bằng <code>/exec</code>) từ Google Apps Script của bạn vào ô bên dưới. Khi đã lưu, mọi thao tác mới sẽ tự động gửi lên Google Sheet.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="saveGasUrl()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow">Lưu kết nối</button>
+                        <button onclick="syncAllUnsyncedLogs()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">Đồng bộ log cũ</button>
+                    </div>
+                </div>
+
+                <!-- Ready-to-copy Google Apps Script Code -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-base">Mã Google Apps Script mẫu (Cài đặt trong 2 phút)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mở Google Sheet → <strong>Tiện ích mở rộng</strong> → <strong>Apps Script</strong> → Dán đoạn mã này → <strong>Triển khai (Deploy)</strong> dạng Web App (Quyền truy cập: <em>Bất kỳ ai / Anyone</em>).</p>
+                        </div>
+                        <button onclick="copyGasCode()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90 flex items-center gap-2">
+                            <i class="fa-regular fa-copy"></i> Sao chép mã Script
+                        </button>
+                    </div>
+<pre id="gas-code-block" class="p-4 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto font-mono leading-relaxed">function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    // Tự động tạo tiêu đề nếu bảng đang trống
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["ID", "Thời gian", "Loại", "Danh mục", "Chi tiết thao tác", "Dữ liệu thêm"]);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      data.id || "",
+      data.timestamp || new Date().toLocaleString("vi-VN"),
+      data.type || "",
+      data.category || "",
+      data.detail || "",
+      JSON.stringify(data.meta || {})
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex justify-around">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="bottom-nav-btn flex flex-col items-center py-1.5 px-2 rounded-xl text-[11px] font-semibold">
+            <i class="fa-solid fa-chart-pie text-base mb-0.5"></i><span>Tổng quan</span>
+        </button>
+        <button onclick="switchTab('parts')" data-tab="parts" class="bottom-nav-btn flex flex-col items-center py-1.5 px-2 rounded-xl text-[11px] font-semibold">
+            <i class="fa-solid fa-layer-group text-base mb-0.5"></i><span>Part 1–7</span>
+        </button>
+        <button onclick="switchTab('topics')" data-tab="topics" class="bottom-nav-btn flex flex-col items-center py-1.5 px-2 rounded-xl text-[11px] font-semibold">
+            <i class="fa-solid fa-book-open text-base mb-0.5"></i><span>Chủ đề</span>
+        </button>
+        <button onclick="switchTab('tests')" data-tab="tests" class="bottom-nav-btn flex flex-col items-center py-1.5 px-2 rounded-xl text-[11px] font-semibold">
+            <i class="fa-solid fa-file-signature text-base mb-0.5"></i><span>Test</span>
+        </button>
+        <button onclick="switchTab('logs')" data-tab="logs" class="bottom-nav-btn flex flex-col items-center py-1.5 px-2 rounded-xl text-[11px] font-semibold">
+            <i class="fa-solid fa-clock-rotate-left text-base mb-0.5"></i><span>Nhật ký</span>
+        </button>
+    </nav>
+
+    <!-- ==================== CUSTOM MODAL DIALOG ==================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        <div class="relative bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 id="modal-title" class="font-bold text-lg">Xác nhận</h3>
+            <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nội dung xác nhận...</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Hủy</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           1. CURATED TOEIC 650+ KNOWLEDGE BASE (ETS, BARRON'S 600, ECONOMY STYLE)
+           ========================================================================= */
+
+        const TOEIC_PARTS = [
+            {
+                id: 'part1',
+                partNum: 1,
+                skill: 'listening',
+                title: 'Part 1: Mô tả tranh (Photographs)',
+                realCount: '6 câu',
+                target650: '5–6 / 6 câu',
+                difficulty: 'Dễ ăn điểm (0–350)',
+                sources: 'ETS LC, Hacker TOEIC',
+                tips: [
+                    'Phân biệt ngay tranh tả NGƯỜI (tập trung động từ V-ing, tư thế, đồ vật đang cầm) và tranh tả VẬT/CẢNH (chú ý trạng thái: is/are + V3/ed, giới từ vị trí).',
+                    'Cảnh giác bẫy đồng âm (ví dụ: copying vs. coffee, working vs. walking) và bẫy sai trạng thái (being + V3 khi không có người trong ảnh).'
+                ],
+                linkedTestId: 'test-listening-basic'
+            },
+            {
+                id: 'part2',
+                partNum: 2,
+                skill: 'listening',
+                title: 'Part 2: Hỏi - Đáp (Question-Response)',
+                realCount: '25 câu',
+                target650: '19–21 / 25 câu',
+                difficulty: 'Trung bình (350–500)',
+                sources: 'ETS LC, Economy TOEIC',
+                tips: [
+                    'Bắt buộc nghe kỹ 2 từ đầu tiên: Who (người/chức danh), Where (địa điểm), When (thời gian), Why (lý do), How long/much.',
+                    'Mức 650+ xuất hiện nhiều câu trả lời gián tiếp (ví dụ: "I haven\'t checked yet", "Ask Mr. Kim"). Dùng phương pháp loại trừ đáp án lặp lại từ giống hệt câu hỏi.'
+                ],
+                linkedTestId: 'test-listening-basic'
+            },
+            {
+                id: 'part3',
+                partNum: 3,
+                skill: 'listening',
+                title: 'Part 3: Hội thoại ngắn (Conversations)',
+                realCount: '39 câu (13 đoạn)',
+                target650: '24–27 / 39 câu',
+                difficulty: 'Trung bình - Khá',
+                sources: 'ETS Format 2024–2026',
+                tips: [
+                    'Đọc trước 3 câu hỏi và gạch chân từ khóa trước khi băng chạy. Chú ý người nói là Man hay Woman.',
+                    'Câu hỏi có bảng biểu/hình ảnh: nhìn cột dữ liệu trước khi nghe để khớp thông tin bị paraphrase (nói cách khác).'
+                ],
+                linkedTestId: 'test-listening-drill'
+            },
+            {
+                id: 'part4',
+                partNum: 4,
+                skill: 'listening',
+                title: 'Part 4: Bài nói ngắn (Short Talks)',
+                realCount: '30 câu (10 bài)',
+                target650: '18–20 / 30 câu',
+                difficulty: 'Khá',
+                sources: 'ETS LC, Intensive TOEIC',
+                tips: [
+                    'Các chủ đề kinh điển: Tin nhắn thoại (Voicemail), Thông báo sân bay/công ty, Giới thiệu diễn giả, Hướng dẫn tham quan.',
+                    'Câu 1 thường ở 2 câu đầu (mục đích/người nói), Câu 2 ở giữa (chi tiết), Câu 3 ở cuối (yêu cầu người nghe làm gì tiếp theo).'
+                ],
+                linkedTestId: 'test-mini-650'
+            },
+            {
+                id: 'part5',
+                partNum: 5,
+                skill: 'reading',
+                title: 'Part 5: Điền vào câu (Incomplete Sentences)',
+                realCount: '30 câu',
+                target650: '23–25 / 30 câu (≤ 12 phút)',
+                difficulty: 'Trọng tâm kéo điểm',
+                sources: 'ETS RC, Very Easy / Economy',
+                tips: [
+                    'Nhìn 4 đáp án trước: Nếu cùng gốc từ → Câu hỏi Từ loại (chỉ cần nhìn trước/sau chỗ trống, giải trong 10 giây).',
+                    'Nắm chắc: Vị trí danh/tính/trạng từ, Liên từ vs. Giới từ (Although vs. Despite), Thì động từ, Câu bị động & Mệnh đề quan hệ rút gọn.'
+                ],
+                linkedTestId: 'test-part5-grammar'
+            },
+            {
+                id: 'part6',
+                partNum: 6,
+                skill: 'reading',
+                title: 'Part 6: Hoàn thành đoạn văn (Text Completion)',
+                realCount: '16 câu (4 đoạn)',
+                target650: '11–13 / 16 câu (≤ 8 phút)',
+                difficulty: 'Trung bình (350–650)',
+                sources: 'ETS RC, Hacker TOEIC',
+                tips: [
+                    'Mỗi đoạn gồm 3 câu ngữ pháp/từ vựng và 1 câu điền cả câu văn. Với câu điền cả câu, đọc kỹ câu TRƯỚC và câu SAU chỗ trống để bắt mạch liên kết (However, Therefore, This, They).',
+                    'Chú ý thì của toàn bộ Email/Thông báo để chia động từ thống nhất.'
+                ],
+                linkedTestId: 'test-mid-500'
+            },
+            {
+                id: 'part7',
+                partNum: 7,
+                skill: 'reading',
+                title: 'Part 7: Đọc hiểu (Reading Comprehension)',
+                realCount: '54 câu (Đơn, Kép, Ba)',
+                target650: '28–33 / 54 câu (55 phút)',
+                difficulty: 'Tốc độ & Paraphrase (500–650+)',
+                sources: 'ETS RC, Barron\'s TOEIC',
+                tips: [
+                    'Làm các đoạn đơn ngắn (Email, Notice, Text Message) trước để ăn chắc điểm. Không dịch từng chữ, đọc câu hỏi rồi scan từ khóa (tên riêng, ngày tháng, số tiền).',
+                    'Với câu hỏi NOT / TRUE và bài đọc 2–3 đoạn: luôn đối chiếu chéo thông tin giữa đoạn 1 và đoạn 2 (ví dụ: giá tiền ở bảng 1 kết hợp mã giảm giá ở email 2).'
+                ],
+                linkedTestId: 'test-part7-reading'
+            }
+        ];
+
+        // 90 ESSENTIAL TOEIC WORDS COVERING 0 -> 350 -> 500 -> 650+ ACROSS 10 CORE TOPICS
+        const VOCAB_DATA = [
+            // 1. Nền tảng Công sở (0-350)
+            { id: 'v1', level: '0-350', cat: 'Nền tảng Công sở', word: 'schedule', ipa: '/ˈskedʒ.uːl/', pos: 'n/v', mean: 'lịch trình; lên lịch', ex: 'Please check the meeting schedule for next Monday.', exVi: 'Vui lòng kiểm tra lịch họp cho thứ Hai tuần tới.' },
+            { id: 'v2', level: '0-350', cat: 'Nền tảng Công sở', word: 'department', ipa: '/dɪˈpɑːrt.mənt/', pos: 'n', mean: 'phòng ban, bộ phận', ex: 'She works in the human resources department.', exVi: 'Cô ấy làm việc tại phòng nhân sự.' },
+            { id: 'v3', level: '0-350', cat: 'Nền tảng Công sở', word: 'colleague', ipa: '/ˈkɑː.liːɡ/', pos: 'n', mean: 'đồng nghiệp (= coworker)', ex: 'I discussed the new proposal with my colleagues.', exVi: 'Tôi đã thảo luận bản đề xuất mới với các đồng nghiệp.' },
+            { id: 'v4', level: '0-350', cat: 'Nền tảng Công sở', word: 'deadline', ipa: '/ˈded.laɪn/', pos: 'n', mean: 'hạn chót', ex: 'We must finish the design before the Friday deadline.', exVi: 'Chúng ta phải hoàn thành bản thiết kế trước hạn chót thứ Sáu.' },
+            { id: 'v5', level: '0-350', cat: 'Nền tảng Công sở', word: 'document', ipa: '/ˈdɑːk.jə.mənt/', pos: 'n/v', mean: 'tài liệu, hồ sơ; ghi chép lại', ex: 'Remember to sign every page of the document.', exVi: 'Nhớ ký vào từng trang của tài liệu.' },
+            { id: 'v6', level: '0-350', cat: 'Nền tảng Công sở', word: 'manager', ipa: '/ˈmæn.ə.dʒɚ/', pos: 'n', mean: 'người quản lý', ex: 'The store manager greeted all customers politely.', exVi: 'Quản lý cửa hàng đã chào hỏi mọi khách hàng một cách lịch sự.' },
+            { id: 'v7', level: '0-350', cat: 'Nền tảng Công sở', word: 'report', ipa: '/rɪˈpɔːrt/', pos: 'n/v', mean: 'báo cáo', ex: 'Please submit your monthly sales report by noon.', exVi: 'Vui lòng nộp báo cáo doanh số hàng tháng trước buổi trưa.' },
+            { id: 'v8', level: '0-350', cat: 'Nền tảng Công sở', word: 'attach', ipa: '/əˈtætʃ/', pos: 'v', mean: 'đính kèm (tệp, tài liệu)', ex: 'I have attached the updated price list to this email.', exVi: 'Tôi đã đính kèm bảng giá cập nhật vào email này.' },
+            { id: 'v9', level: '0-350', cat: 'Nền tảng Công sở', word: 'confirm', ipa: '/kənˈfɝːm/', pos: 'v', mean: 'xác nhận', ex: 'Please reply to confirm your attendance at the dinner.', exVi: 'Vui lòng phản hồi để xác nhận sự tham dự bữa tối của bạn.' },
+
+            // 2. Giao tiếp & Hàng ngày (0-350)
+            { id: 'v10', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'available', ipa: '/əˈveɪ.lə.bəl/', pos: 'adj', mean: 'có sẵn, rảnh rỗi', ex: 'Are you available for a quick call at 2 PM?', exVi: 'Bạn có rảnh để gọi điện nhanh lúc 2 giờ chiều không?' },
+            { id: 'v11', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'postpone', ipa: '/poʊstˈpoʊn/', pos: 'v', mean: 'trì hoãn (= delay, put off)', ex: 'They decided to postpone the outdoor event due to rain.', exVi: 'Họ quyết định hoãn sự kiện ngoài trời vì trời mưa.' },
+            { id: 'v12', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'cancel', ipa: '/ˈkæn.səl/', pos: 'v', mean: 'hủy bỏ', ex: 'Mr. Lee had to cancel his flight to Singapore.', exVi: 'Ông Lee đã phải hủy chuyến bay tới Singapore.' },
+            { id: 'v13', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'require', ipa: '/rɪˈkwaɪr/', pos: 'v', mean: 'yêu cầu, đòi hỏi', ex: 'This position requires at least two years of experience.', exVi: 'Vị trí này yêu cầu ít nhất hai năm kinh nghiệm.' },
+            { id: 'v14', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'inform', ipa: '/ɪnˈfɔːrm/', pos: 'v', mean: 'thông báo (= notify)', ex: 'Please inform us immediately if your address changes.', exVi: 'Vui lòng thông báo ngay cho chúng tôi nếu địa chỉ của bạn thay đổi.' },
+            { id: 'v15', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'assist', ipa: '/əˈsɪst/', pos: 'v', mean: 'hỗ trợ, giúp đỡ (= help)', ex: 'Our front desk staff will gladly assist you with luggage.', exVi: 'Nhân viên lễ tân sẽ vui lòng hỗ trợ bạn mang hành lý.' },
+            { id: 'v16', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'provide', ipa: '/prəˈvaɪd/', pos: 'v', mean: 'cung cấp (= supply)', ex: 'The hotel provides free airport shuttle service.', exVi: 'Khách sạn cung cấp dịch vụ xe đưa đón sân bay miễn phí.' },
+            { id: 'v17', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'appointment', ipa: '/əˈpɔɪnt.mənt/', pos: 'n', mean: 'cuộc hẹn (bác sĩ, khách hàng)', ex: 'I need to reschedule my dental appointment to Thursday.', exVi: 'Tôi cần dời lịch hẹn nha khoa sang thứ Năm.' },
+            { id: 'v18', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'convenient', ipa: '/kənˈviː.njənt/', pos: 'adj', mean: 'thuận tiện, tiện lợi', ex: 'The office is located in a convenient downtown area.', exVi: 'Văn phòng nằm ở khu vực trung tâm thành phố thuận tiện.' },
+
+            // 3. Hợp đồng & Kinh doanh (350-500 & 500-650+)
+            { id: 'v19', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'abide by', ipa: '/əˈbaɪd baɪ/', pos: 'v. phr', mean: 'tuân thủ (luật lệ, thỏa thuận)', ex: 'All employees must abide by the company safety regulations.', exVi: 'Tất cả nhân viên phải tuân thủ quy định an toàn của công ty.' },
+            { id: 'v20', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'agreement', ipa: '/əˈɡriː.mənt/', pos: 'n', mean: 'hợp đồng, thỏa thuận', ex: 'Both parties signed the partnership agreement yesterday.', exVi: 'Cả hai bên đã ký thỏa thuận hợp tác vào hôm qua.' },
+            { id: 'v21', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'obligate', ipa: '/ˈɑːb.lɪ.ɡeɪt/', pos: 'v', mean: 'bắt buộc, ràng buộc nghĩa vụ', ex: 'The contract obligates the supplier to deliver goods on time.', exVi: 'Hợp đồng ràng buộc nhà cung cấp phải giao hàng đúng hạn.' },
+            { id: 'v22', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'provision', ipa: '/prəˈvɪʒ.ən/', pos: 'n', mean: 'điều khoản (hợp đồng), sự cung cấp', ex: 'There is a special provision for early termination in the lease.', exVi: 'Có một điều khoản đặc biệt về chấm dứt sớm trong hợp đồng thuê.' },
+            { id: 'v23', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'resolve', ipa: '/rɪˈzɑːlv/', pos: 'v', mean: 'giải quyết (vấn đề, tranh chấp)', ex: 'Customer service will resolve your billing issue within 24 hours.', exVi: 'Bộ phận CSKH sẽ giải quyết lỗi hóa đơn trong vòng 24 giờ.' },
+            { id: 'v24', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'negotiate', ipa: '/nəˈɡoʊ.ʃi.eɪt/', pos: 'v', mean: 'đàm phán, thương lượng', ex: 'We are negotiating a better discount with our main vendor.', exVi: 'Chúng tôi đang thương lượng mức chiết khấu tốt hơn với nhà cung cấp chính.' },
+            { id: 'v25', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'expire', ipa: '/ɪkˈspaɪr/', pos: 'v', mean: 'hết hạn (hợp đồng, thẻ)', ex: 'Your membership card will expire at the end of this month.', exVi: 'Thẻ thành viên của bạn sẽ hết hạn vào cuối tháng này.' },
+            { id: 'v26', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'renew', ipa: '/rɪˈnuː/', pos: 'v', mean: 'gia hạn, làm mới', ex: 'We decided to renew our office lease for another three years.', exVi: 'Chúng tôi quyết định gia hạn hợp đồng thuê văn phòng thêm ba năm nữa.' },
+            { id: 'v27', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'comply with', ipa: '/kəmˈplaɪ wɪð/', pos: 'v. phr', mean: 'tuân theo (tiêu chuẩn, yêu cầu)', ex: 'Every factory must comply with environmental standards.', exVi: 'Mọi nhà máy phải tuân theo các tiêu chuẩn về môi trường.' },
+
+            // 4. Nhân sự & Tuyển dụng (350-500 & 500-650+)
+            { id: 'v28', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'candidate', ipa: '/ˈkæn.dɪ.dət/', pos: 'n', mean: 'ứng viên (= applicant)', ex: 'Only qualified candidates will be contacted for an interview.', exVi: 'Chỉ những ứng viên đủ tiêu chuẩn mới được liên hệ phỏng vấn.' },
+            { id: 'v29', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'eligible', ipa: '/ˈel.ɪ.dʒə.bəl/', pos: 'adj', mean: 'đủ điều kiện, đủ tư cách (+ for/to V)', ex: 'Full-time staff are eligible for health insurance benefits.', exVi: 'Nhân viên toàn thời gian đủ điều kiện hưởng bảo hiểm y tế.' },
+            { id: 'v30', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'implement', ipa: '/ˈɪm.plə.ment/', pos: 'v', mean: 'triển khai, thực thi (chính sách)', ex: 'The IT department will implement a new security protocol.', exVi: 'Phòng IT sẽ triển khai giao thức bảo mật mới.' },
+            { id: 'v31', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'mandatory', ipa: '/ˈmæn.də.tɔːr.i/', pos: 'adj', mean: 'bắt buộc (= compulsory, required)', ex: 'Attendance at Friday’s orientation workshop is mandatory.', exVi: 'Việc tham dự buổi hội thảo định hướng thứ Sáu là bắt buộc.' },
+            { id: 'v32', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'recruit', ipa: '/rɪˈkruːt/', pos: 'v', mean: 'tuyển dụng (= hire)', ex: 'The firm plans to recruit ten software engineers this quarter.', exVi: 'Công ty dự kiến tuyển mười kỹ sư phần mềm trong quý này.' },
+            { id: 'v33', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'supervisor', ipa: '/ˈsuː.pɚ.vaɪ.zɚ/', pos: 'n', mean: 'người giám sát, cấp trên trực tiếp', ex: 'Please submit your leave request to your immediate supervisor.', exVi: 'Vui lòng gửi đơn xin nghỉ phép cho cấp trên trực tiếp.' },
+            { id: 'v34', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'promote', ipa: '/prəˈmoʊt/', pos: 'v', mean: 'thăng chức; quảng bá (sản phẩm)', ex: 'Ms. Hoa was promoted to Senior Accountant last week.', exVi: 'Cô Hoa vừa được thăng chức lên Kế toán trưởng tuần trước.' },
+            { id: 'v35', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'resign', ipa: '/rɪˈzaɪn/', pos: 'v', mean: 'từ chức, xin nghỉ việc', ex: 'He gave two weeks’ notice before resigning from his job.', exVi: 'Anh ấy đã báo trước hai tuần trước khi nghỉ việc.' },
+            { id: 'v36', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'evaluate', ipa: '/ɪˈvæl.ju.eɪt/', pos: 'v', mean: 'đánh giá (= assess)', ex: 'Managers evaluate employee performance twice a year.', exVi: 'Các quản lý đánh giá hiệu suất nhân viên hai lần mỗi năm.' },
+
+            // 5. Tài chính & Kế toán (350-500 & 500-650+)
+            { id: 'v37', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'reimburse', ipa: '/ˌriː.ɪmˈbɝːs/', pos: 'v', mean: 'hoàn trả chi phí (công tác phí)', ex: 'The company will reimburse employees for travel expenses.', exVi: 'Công ty sẽ hoàn trả chi phí đi lại công tác cho nhân viên.' },
+            { id: 'v38', level: '350-500', cat: 'Tài chính & Kế toán', word: 'invoice', ipa: '/ˈɪn.vɔɪs/', pos: 'n', mean: 'hóa đơn yêu cầu thanh toán', ex: 'Please pay the attached invoice within 30 days of receipt.', exVi: 'Vui lòng thanh toán hóa đơn đính kèm trong vòng 30 ngày kể từ khi nhận.' },
+            { id: 'v39', level: '350-500', cat: 'Tài chính & Kế toán', word: 'revenue', ipa: '/ˈrev.ə.nuː/', pos: 'n', mean: 'doanh thu', ex: 'Annual revenue increased by 15% following the product launch.', exVi: 'Doanh thu hàng năm tăng 15% sau khi ra mắt sản phẩm.' },
+            { id: 'v40', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'allocate', ipa: '/ˈæl.ə.keɪt/', pos: 'v', mean: 'phân bổ (ngân sách, nguồn lực)', ex: 'Management allocated additional funds to the marketing team.', exVi: 'Ban lãnh đạo đã phân bổ thêm ngân sách cho đội ngũ marketing.' },
+            { id: 'v41', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'audit', ipa: '/ˈɑː.dɪt/', pos: 'n/v', mean: 'kiểm toán', ex: 'An external firm conducts our financial audit every December.', exVi: 'Một công ty bên ngoài thực hiện kiểm toán tài chính vào mỗi tháng 12.' },
+            { id: 'v42', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'discrepancy', ipa: '/dɪˈskrep.ən.si/', pos: 'n', mean: 'sự chênh lệch, sai sót số liệu', ex: 'The accountant noticed a minor discrepancy in the monthly report.', exVi: 'Kế toán phát hiện một sai lệch nhỏ trong báo cáo hàng tháng.' },
+            { id: 'v43', level: '350-500', cat: 'Tài chính & Kế toán', word: 'budget', ipa: '/ˈbʌdʒ.ɪt/', pos: 'n', mean: 'ngân sách', ex: 'We must keep renovation costs within the approved budget.', exVi: 'Chúng ta phải giữ chi phí cải tạo trong phạm vi ngân sách được duyệt.' },
+            { id: 'v44', level: '350-500', cat: 'Tài chính & Kế toán', word: 'receipt', ipa: '/rɪˈsiːt/', pos: 'n', mean: 'biên lai thanh toán; sự nhận được', ex: 'Keep your original receipt if you want to exchange the item.', exVi: 'Hãy giữ biên lai gốc nếu bạn muốn đổi sản phẩm.' },
+            { id: 'v45', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'fluctuate', ipa: '/ˈflʌk.tʃu.eɪt/', pos: 'v', mean: 'biến động, dao động (giá cả)', ex: 'Fuel prices tend to fluctuate sharply during peak seasons.', exVi: 'Giá nhiên liệu có xu hướng biến động mạnh vào mùa cao điểm.' },
+
+            // 6. Công tác, Du lịch & Khách sạn
+            { id: 'v46', level: '500-650+', cat: 'Công tác & Du lịch', word: 'itinerary', ipa: '/aɪˈtɪn.ə.rer.i/', pos: 'n', mean: 'lịch trình chuyến đi', ex: 'Ms. Tran emailed the updated flight itinerary to the director.', exVi: 'Cô Trần đã gửi lịch trình bay cập nhật cho giám đốc.' },
+            { id: 'v47', level: '500-650+', cat: 'Công tác & Du lịch', word: 'accommodate', ipa: '/əˈkɑː.mə.deɪt/', pos: 'v', mean: 'đáp ứng nhu cầu; chứa được (sức chứa)', ex: 'The conference hall can accommodate up to 300 guests.', exVi: 'Hội trường có sức chứa lên tới 300 khách.' },
+            { id: 'v48', level: '350-500', cat: 'Công tác & Du lịch', word: 'reservation', ipa: '/ˌrez.ɚˈveɪ.ʃən/', pos: 'n', mean: 'sự đặt chỗ trước (phòng, bàn ăn)', ex: 'I would like to confirm my hotel reservation for two nights.', exVi: 'Tôi muốn xác nhận đặt phòng khách sạn trong hai đêm.' },
+            { id: 'v49', level: '500-650+', cat: 'Công tác & Du lịch', word: 'complimentary', ipa: '/ˌkɑːm.pləˈmen.t̬ɚ.i/', pos: 'adj', mean: 'miễn phí (dịch vụ/quà tặng kèm)', ex: 'Hotel guests receive complimentary breakfast and Wi-Fi access.', exVi: 'Khách lưu trú được nhận bữa sáng và Wi-Fi miễn phí.' },
+            { id: 'v50', level: '350-500', cat: 'Công tác & Du lịch', word: 'departure', ipa: '/dɪˈpɑːr.tʃɚ/', pos: 'n', mean: 'sự khởi hành (chuyến bay/tàu)', ex: 'Passengers must check in two hours before departure.', exVi: 'Hành khách phải làm thủ tục hai giờ trước giờ khởi hành.' },
+            { id: 'v51', level: '350-500', cat: 'Công tác & Du lịch', word: 'board', ipa: '/bɔːrd/', pos: 'v/n', mean: 'lên tàu/máy bay; ban giám đốc', ex: 'Flight VN214 is now boarding at Gate 12.', exVi: 'Chuyến bay VN214 hiện đang lên máy bay tại Cổng 12.' },
+            { id: 'v52', level: '350-500', cat: 'Công tác & Du lịch', word: 'luggage', ipa: '/ˈlʌɡ.ɪdʒ/', pos: 'n', mean: 'hành lý (danh từ không đếm được)', ex: 'Please do not leave your luggage unattended in the terminal.', exVi: 'Vui lòng không để hành lý không có người trông coi tại nhà ga.' },
+            { id: 'v53', level: '500-650+', cat: 'Công tác & Du lịch', word: 'promptly', ipa: '/ˈprɑːmpt.li/', pos: 'adv', mean: 'nhanh chóng, đúng giờ ngay lập tức', ex: 'The shuttle bus leaves promptly at 7:30 A.M.', exVi: 'Xe buýt đưa đón rời bến đúng 7 giờ 30 phút sáng.' },
+            { id: 'v54', level: '350-500', cat: 'Công tác & Du lịch', word: 'destination', ipa: '/ˌdes.təˈneɪ.ʃən/', pos: 'n', mean: 'điểm đến', ex: 'Da Nang is a popular destination for corporate retreats.', exVi: 'Đà Nẵng là điểm đến phổ biến cho các kỳ nghỉ công ty.' },
+
+            // 7. Vận chuyển, Kho bãi & Sản xuất
+            { id: 'v55', level: '350-500', cat: 'Vận chuyển & Sản xuất', word: 'shipment', ipa: '/ˈʃɪp.mənt/', pos: 'n', mean: 'lô hàng, sự vận chuyển hàng', ex: 'Your order shipment has been delayed due to severe weather.', exVi: 'Lô hàng của bạn bị chậm trễ do thời tiết xấu.' },
+            { id: 'v56', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'inventory', ipa: '/ˈɪn.vən.tɔːr.i/', pos: 'n', mean: 'hàng tồn kho, bảng kiểm kê', ex: 'The warehouse staff checks the inventory every Friday.', exVi: 'Nhân viên kho kiểm kê hàng tồn kho vào mỗi thứ Sáu.' },
+            { id: 'v57', level: '350-500', cat: 'Vận chuyển & Sản xuất', word: 'warehouse', ipa: '/ˈwer.haʊs/', pos: 'n', mean: 'nhà kho, kho hàng', ex: 'All finished products are stored in our central warehouse.', exVi: 'Tất cả thành phẩm được lưu trữ tại kho trung tâm của chúng tôi.' },
+            { id: 'v58', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'inspect', ipa: '/ɪnˈspekt/', pos: 'v', mean: 'kiểm tra kỹ, thanh tra chất lượng', ex: 'Technicians inspect each machine before shipping it to clients.', exVi: 'Kỹ thuật viên kiểm tra từng máy trước khi giao cho khách.' },
+            { id: 'v59', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'manufacture', ipa: '/ˌmæn.jəˈfæk.tʃɚ/', pos: 'v', mean: 'sản xuất (công nghiệp)', ex: 'This plant manufactures eco-friendly packaging materials.', exVi: 'Nhà máy này sản xuất vật liệu đóng gói thân thiện môi trường.' },
+            { id: 'v60', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'fragile', ipa: '/ˈfrædʒ.əl/', pos: 'adj', mean: 'dễ vỡ', ex: 'Handle boxes labeled "Fragile" with extreme care.', exVi: 'Hãy nhẹ tay với các thùng có dán nhãn "Hàng dễ vỡ".' },
+            { id: 'v61', level: '350-500', cat: 'Vận chuyển & Sản xuất', word: 'supplier', ipa: '/səˈplaɪ.ɚ/', pos: 'n', mean: 'nhà cung cấp (= vendor)', ex: 'We switched to a local supplier to reduce delivery costs.', exVi: 'Chúng tôi chuyển sang nhà cung cấp địa phương để giảm phí vận chuyển.' },
+            { id: 'v62', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'assemble', ipa: '/əˈsem.bəl/', pos: 'v', mean: 'lắp ráp; tập hợp', ex: 'The furniture comes with clear instructions on how to assemble it.', exVi: 'Đồ nội thất đi kèm hướng dẫn lắp ráp rõ ràng.' },
+            { id: 'v63', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'courier', ipa: '/ˈkʊr.i.ɚ/', pos: 'n', mean: 'nhân viên/dịch vụ chuyển phát nhanh', ex: 'We sent the signed contract by express courier this morning.', exVi: 'Chúng tôi đã gửi bản hợp đồng đã ký qua chuyển phát nhanh sáng nay.' },
+
+            // 8. Marketing, Bán hàng & Sản phẩm
+            { id: 'v64', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'launch', ipa: '/lɑːntʃ/', pos: 'v/n', mean: 'ra mắt (sản phẩm, chiến dịch)', ex: 'We are preparing to launch our upgraded mobile app next month.', exVi: 'Chúng tôi đang chuẩn bị ra mắt ứng dụng di động nâng cấp vào tháng sau.' },
+            { id: 'v65', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'competitive', ipa: '/kəmˈpet̬.ə.t̬ɪv/', pos: 'adj', mean: 'có tính cạnh tranh (giá, thị trường)', ex: 'Our company offers competitive prices and fast delivery.', exVi: 'Công ty chúng tôi đưa ra mức giá cạnh tranh và giao hàng nhanh.' },
+            { id: 'v66', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'feedback', ipa: '/ˈfiːd.bæk/', pos: 'n', mean: 'phản hồi, góp ý (không đếm được)', ex: 'Customer feedback helps us improve our service quality.', exVi: 'Phản hồi của khách hàng giúp chúng tôi cải thiện chất lượng dịch vụ.' },
+            { id: 'v67', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'warranty', ipa: '/ˈwɔːr.ən.t̬i/', pos: 'n', mean: 'chế độ/giấy bảo hành', ex: 'All electronic devices come with a two-year warranty.', exVi: 'Tất cả thiết bị điện tử đều đi kèm bảo hành hai năm.' },
+            { id: 'v68', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'defective', ipa: '/dɪˈfek.tɪv/', pos: 'adj', mean: 'bị lỗi, hư hỏng (sản phẩm)', ex: 'Please return any defective items for a full refund.', exVi: 'Vui lòng hoàn trả bất kỳ sản phẩm lỗi nào để được hoàn tiền đầy đủ.' },
+            { id: 'v69', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'substantial', ipa: '/səbˈstæn.ʃəl/', pos: 'adj', mean: 'đáng kể, lớn (= significant)', ex: 'The ad campaign generated a substantial increase in online orders.', exVi: 'Chiến dịch quảng cáo tạo ra mức tăng đáng kể về đơn hàng trực tuyến.' },
+            { id: 'v70', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'merchandise', ipa: '/ˈmɝː.tʃən.daɪs/', pos: 'n', mean: 'hàng hóa (không đếm được)', ex: 'All winter merchandise is discounted by 40% this weekend.', exVi: 'Toàn bộ hàng hóa mùa đông được giảm 40% cuối tuần này.' },
+            { id: 'v71', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'brochure', ipa: '/broʊˈʃʊr/', pos: 'n', mean: 'tờ gấp quảng cáo, cuốn giới thiệu', ex: 'Detailed tour packages are listed in our travel brochure.', exVi: 'Các gói tour chi tiết được liệt kê trong tờ gấp du lịch của chúng tôi.' },
+            { id: 'v72', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'attract', ipa: '/əˈtrækt/', pos: 'v', mean: 'thu hút (khách hàng, đầu tư)', ex: 'Free samples were handed out to attract more shoppers.', exVi: 'Mẫu dùng thử miễn phí được phát ra để thu hút thêm người mua sắm.' },
+
+            // 9. Công nghệ, IT & Thiết bị văn phòng
+            { id: 'v73', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'install', ipa: '/ɪnˈstɑːl/', pos: 'v', mean: 'cài đặt (phần mềm), lắp đặt (thiết bị)', ex: 'IT technicians will install the new security software tonight.', exVi: 'Kỹ thuật viên IT sẽ cài đặt phần mềm bảo mật mới vào tối nay.' },
+            { id: 'v74', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'maintenance', ipa: '/ˈmeɪn.tən.əns/', pos: 'n', mean: 'sự bảo trì, bảo dưỡng', ex: 'The website will be down for scheduled maintenance at midnight.', exVi: 'Trang web sẽ tạm ngừng để bảo trì định kỳ vào nửa đêm.' },
+            { id: 'v75', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'malfunction', ipa: '/ˌmælˈfʌŋk.ʃən/', pos: 'n/v', mean: 'sự trục trặc, hoạt động lỗi', ex: 'A sudden printer malfunction delayed our handout preparation.', exVi: 'Sự cố trục trặc máy in đột ngột làm chậm việc chuẩn bị tài liệu phát tay.' },
+            { id: 'v76', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'compatible', ipa: '/kəmˈpæt̬.ə.bəl/', pos: 'adj', mean: 'tương thích (+ with)', ex: 'This printer cartridge is compatible with all Series-X models.', exVi: 'Hộp mực này tương thích với tất cả các dòng máy Series-X.' },
+            { id: 'v77', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'upgrade', ipa: '/ʌpˈɡreɪd/', pos: 'v/n', mean: 'nâng cấp', ex: 'We plan to upgrade our office network speed next quarter.', exVi: 'Chúng tôi dự định nâng cấp tốc độ mạng văn phòng vào quý tới.' },
+            { id: 'v78', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'access', ipa: '/ˈæk.ses/', pos: 'n/v', mean: 'quyền truy cập; tiếp cận', ex: 'You need a keycard to gain access to the server room.', exVi: 'Bạn cần thẻ từ để có quyền vào phòng máy chủ.' },
+            { id: 'v79', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'outdated', ipa: '/ˌaʊtˈdeɪ.t̬ɪd/', pos: 'adj', mean: 'lỗi thời, cũ kỹ (= obsolete)', ex: 'The accounting team replaced its outdated billing system.', exVi: 'Đội kế toán đã thay thế hệ thống xuất hóa đơn lỗi thời.' },
+            { id: 'v80', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'backup', ipa: '/ˈbæk.ʌp/', pos: 'n', mean: 'bản sao lưu dự phòng', ex: 'Always create a daily backup of important project files.', exVi: 'Luôn tạo bản sao lưu hàng ngày cho các tệp dự án quan trọng.' },
+            { id: 'v81', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'manual', ipa: '/ˈmæn.ju.əl/', pos: 'n/adj', mean: 'sách hướng dẫn sử dụng; thủ công', ex: 'Refer to the user manual before operating the new scanner.', exVi: 'Tham khảo sách hướng dẫn trước khi vận hành máy quét mới.' },
+
+            // 10. Hội nghị, Sự kiện & Dịch vụ Khách hàng
+            { id: 'v82', level: '350-500', cat: 'Hội nghị & Khách hàng', word: 'attendee', ipa: '/əˌtenˈdiː/', pos: 'n', mean: 'người tham dự (= participant)', ex: 'Every workshop attendee will receive a digital certificate.', exVi: 'Mỗi người tham dự hội thảo sẽ nhận được chứng chỉ điện tử.' },
+            { id: 'v83', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'agenda', ipa: '/əˈdʒen.də/', pos: 'n', mean: 'chương trình nghị sự, nội dung cuộc họp', ex: 'Please review the meeting agenda before we start at 9 AM.', exVi: 'Vui lòng xem qua nội dung cuộc họp trước khi bắt đầu lúc 9 giờ sáng.' },
+            { id: 'v84', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'venue', ipa: '/ˈven.juː/', pos: 'n', mean: 'địa điểm tổ chức sự kiện', ex: 'The Grand Hotel was chosen as the venue for the annual gala.', exVi: 'Khách sạn Grand được chọn làm địa điểm cho tiệc thường niên.' },
+            { id: 'v85', level: '350-500', cat: 'Hội nghị & Khách hàng', word: 'register', ipa: '/ˈredʒ.ə.stɚ/', pos: 'v', mean: 'đăng ký (tham gia, khóa học)', ex: 'You can register online for the leadership seminar until May 5.', exVi: 'Bạn có thể đăng ký trực tuyến hội thảo lãnh đạo đến ngày 5/5.' },
+            { id: 'v86', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'refreshments', ipa: '/rɪˈfreʃ.mənts/', pos: 'n (pl)', mean: 'đồ ăn nhẹ và thức uống giải khát', ex: 'Light refreshments will be served in the lobby during the break.', exVi: 'Đồ ăn nhẹ và nước uống sẽ được phục vụ ở sảnh trong giờ nghỉ.' },
+            { id: 'v87', level: '350-500', cat: 'Hội nghị & Khách hàng', word: 'inquiry', ipa: '/ɪnˈkwaɪr.i/', pos: 'n', mean: 'câu hỏi, yêu cầu tìm hiểu thông tin', ex: 'Direct all billing inquiries to our customer support email.', exVi: 'Gửi mọi thắc mắc về hóa đơn tới email hỗ trợ khách hàng.' },
+            { id: 'v88', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'apologize', ipa: '/əˈpɑː.lə.dʒaɪz/', pos: 'v', mean: 'xin lỗi (+ for)', ex: 'We sincerely apologize for any inconvenience caused by the delay.', exVi: 'Chúng tôi chân thành xin lỗi vì bất kỳ sự bất tiện nào do sự chậm trễ.' },
+            { id: 'v89', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'keynote', ipa: '/ˈkiː.noʊt/', pos: 'n/adj', mean: 'bài phát biểu chính / diễn giả chính', ex: 'Dr. Tanaka will deliver the keynote speech on renewable energy.', exVi: 'Tiến sĩ Tanaka sẽ trình bày bài diễn văn chính về năng lượng tái tạo.' },
+            { id: 'v90', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'patron', ipa: '/ˈpeɪ.trən/', pos: 'n', mean: 'khách quen, khách hàng (thư viện/nhà hàng)', ex: 'Library patrons may borrow up to ten books at a time.', exVi: 'Bạn đọc thư viện có thể mượn tối đa mười cuốn sách mỗi lần.' },
+
+            // === MỞ RỘNG: 110 TỪ VỰNG BỔ SUNG (v91 -> v200) ===
+            // 1B. Nền tảng Công sở (mở rộng)
+            { id: 'v91', level: '0-350', cat: 'Nền tảng Công sở', word: 'employee', ipa: '/ɪmˈplɔɪ.iː/', pos: 'n', mean: 'nhân viên (= staff member)', ex: 'Every employee receives a security keycard on their first day.', exVi: 'Mỗi nhân viên nhận một thẻ từ an ninh vào ngày đầu tiên.' },
+            { id: 'v92', level: '0-350', cat: 'Nền tảng Công sở', word: 'office', ipa: '/ˈɑː.fɪs/', pos: 'n', mean: 'văn phòng, cơ quan', ex: 'Our branch office is located right across from the train station.', exVi: 'Văn phòng chi nhánh của chúng tôi nằm ngay đối diện ga tàu.' },
+            { id: 'v93', level: '0-350', cat: 'Nền tảng Công sở', word: 'submit', ipa: '/səbˈmɪt/', pos: 'v', mean: 'nộp, trình (báo cáo, hồ sơ)', ex: 'Please submit your time sheet before 5 P.M. every Friday.', exVi: 'Vui lòng nộp bảng chấm công trước 5 giờ chiều mỗi thứ Sáu.' },
+            { id: 'v94', level: '0-350', cat: 'Nền tảng Công sở', word: 'review', ipa: '/rɪˈvjuː/', pos: 'v/n', mean: 'xem xét, rà soát lại; bài đánh giá', ex: 'The manager will review all project proposals this afternoon.', exVi: 'Quản lý sẽ xem xét tất cả các đề xuất dự án chiều nay.' },
+            { id: 'v95', level: '0-350', cat: 'Nền tảng Công sở', word: 'prepare', ipa: '/prɪˈper/', pos: 'v', mean: 'chuẩn bị', ex: 'We need to prepare ten copies of the presentation slides.', exVi: 'Chúng ta cần chuẩn bị mười bản in slide thuyết trình.' },
+            { id: 'v96', level: '0-350', cat: 'Nền tảng Công sở', word: 'approve', ipa: '/əˈpruːv/', pos: 'v', mean: 'phê duyệt, chấp thuận', ex: 'The director approved our request for additional desk lamps.', exVi: 'Giám đốc đã duyệt yêu cầu mua thêm đèn bàn của chúng tôi.' },
+            { id: 'v97', level: '350-500', cat: 'Nền tảng Công sở', word: 'memo', ipa: '/ˈmem.oʊ/', pos: 'n', mean: 'bản ghi nhớ, thông báo nội bộ', ex: 'HR sent a memo announcing the new summer dress code.', exVi: 'Phòng Nhân sự đã gửi thông báo nội bộ về quy định trang phục mùa hè.' },
+            { id: 'v98', level: '350-500', cat: 'Nền tảng Công sở', word: 'stationery', ipa: '/ˈsteɪ.ʃə.ner.i/', pos: 'n', mean: 'văn phòng phẩm (không đếm được)', ex: 'Please check the stationery cabinet before ordering more pens.', exVi: 'Vui lòng kiểm tra tủ văn phòng phẩm trước khi đặt thêm bút.' },
+            { id: 'v99', level: '350-500', cat: 'Nền tảng Công sở', word: 'headquarters', ipa: '/ˈhed.kwɔːr.t̬ɚz/', pos: 'n', mean: 'trụ sở chính', ex: 'The regional managers will gather at corporate headquarters in May.', exVi: 'Các quản lý khu vực sẽ tập trung tại trụ sở chính vào tháng Năm.' },
+
+            // 2B. Giao tiếp & Hàng ngày (mở rộng)
+            { id: 'v100', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'arrange', ipa: '/əˈreɪndʒ/', pos: 'v', mean: 'sắp xếp, bố trí', ex: 'My assistant will arrange a taxi to pick you up at the airport.', exVi: 'Trợ lý của tôi sẽ sắp xếp taxi đón bạn tại sân bay.' },
+            { id: 'v101', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'remind', ipa: '/rɪˈmaɪnd/', pos: 'v', mean: 'nhắc nhở (+ O + to V / of)', ex: 'Please remind everyone to turn off the lights before leaving.', exVi: 'Vui lòng nhắc mọi người tắt đèn trước khi ra về.' },
+            { id: 'v102', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'suggest', ipa: '/səɡˈdʒest/', pos: 'v', mean: 'đề xuất, gợi ý (+ V-ing / that)', ex: 'I suggest holding the brainstorming session tomorrow morning.', exVi: 'Tôi đề xuất tổ chức buổi thảo luận ý tưởng vào sáng mai.' },
+            { id: 'v103', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'receive', ipa: '/rɪˈsiːv/', pos: 'v', mean: 'nhận được', ex: 'Did you receive the confirmation email from the hotel?', exVi: 'Bạn đã nhận được email xác nhận từ khách sạn chưa?' },
+            { id: 'v104', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'respond', ipa: '/rɪˈspɑːnd/', pos: 'v', mean: 'phản hồi, trả lời (+ to)', ex: 'Our team aims to respond to every customer message within two hours.', exVi: 'Đội ngũ chúng tôi hướng tới phản hồi mọi tin nhắn khách hàng trong hai giờ.' },
+            { id: 'v105', level: '0-350', cat: 'Giao tiếp & Hàng ngày', word: 'explain', ipa: '/ɪkˈspleɪn/', pos: 'v', mean: 'giải thích', ex: 'Could you explain how to use the new video conferencing system?', exVi: 'Bạn có thể giải thích cách dùng hệ thống họp trực tuyến mới không?' },
+            { id: 'v106', level: '350-500', cat: 'Giao tiếp & Hàng ngày', word: 'clarify', ipa: '/ˈkler.ə.faɪ/', pos: 'v', mean: 'làm rõ (thông tin, hiểu lầm)', ex: 'Ms. Lien called to clarify the delivery schedule for our branch.', exVi: 'Cô Liên gọi điện để làm rõ lịch giao hàng cho chi nhánh chúng tôi.' },
+            { id: 'v107', level: '350-500', cat: 'Giao tiếp & Hàng ngày', word: 'request', ipa: '/rɪˈkwest/', pos: 'v/n', mean: 'yêu cầu, đề nghị', ex: 'You may request a printed receipt at the customer service desk.', exVi: 'Bạn có thể yêu cầu hóa đơn giấy tại quầy dịch vụ khách hàng.' },
+            { id: 'v108', level: '350-500', cat: 'Giao tiếp & Hàng ngày', word: 'urgent', ipa: '/ˈɝː.dʒənt/', pos: 'adj', mean: 'khẩn cấp, cấp bách', ex: 'Please handle this urgent billing issue as soon as possible.', exVi: 'Vui lòng xử lý vấn đề hóa đơn khẩn cấp này càng sớm càng tốt.' },
+
+            // 3B. Hợp đồng & Kinh doanh (mở rộng)
+            { id: 'v109', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'establish', ipa: '/ɪˈstæb.lɪʃ/', pos: 'v', mean: 'thành lập, thiết lập (= found)', ex: 'The firm was established in 2005 by two software architects.', exVi: 'Công ty được thành lập năm 2005 bởi hai kiến trúc sư phần mềm.' },
+            { id: 'v110', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'expand', ipa: '/ɪkˈspænd/', pos: 'v', mean: 'mở rộng (kinh doanh, quy mô)', ex: 'We plan to expand our retail network into three more provinces.', exVi: 'Chúng tôi dự định mở rộng mạng lưới bán lẻ sang thêm ba tỉnh.' },
+            { id: 'v111', level: '350-500', cat: 'Hợp đồng & Kinh doanh', word: 'proposal', ipa: '/prəˈpoʊ.zəl/', pos: 'n', mean: 'bản đề xuất, phương án', ex: 'The board accepted our proposal to modernize the lobby.', exVi: 'Ban giám đốc đã chấp thuận đề xuất hiện đại hóa sảnh chính.' },
+            { id: 'v112', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'merge', ipa: '/mɝːdʒ/', pos: 'v', mean: 'sáp nhập (công ty, bộ phận)', ex: 'Two regional banks agreed to merge into a single corporation.', exVi: 'Hai ngân hàng khu vực đồng ý sáp nhập thành một tập đoàn duy nhất.' },
+            { id: 'v113', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'acquire', ipa: '/əˈkwaɪr/', pos: 'v', mean: 'thâu tóm, mua lại; đạt được', ex: 'Apex Media plans to acquire a smaller digital studio next year.', exVi: 'Apex Media dự kiến mua lại một studio kỹ thuật số nhỏ hơn vào năm tới.' },
+            { id: 'v114', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'clause', ipa: '/klɑːz/', pos: 'n', mean: 'điều khoản (trong hợp đồng)', ex: 'Our legal team carefully reviewed the confidentiality clause.', exVi: 'Đội pháp chế đã rà soát kỹ điều khoản bảo mật.' },
+            { id: 'v115', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'terminate', ipa: '/ˈtɝː.mə.neɪt/', pos: 'v', mean: 'chấm dứt, kết thúc (hợp đồng)', ex: 'Either party may terminate the agreement with 30 days written notice.', exVi: 'Một trong hai bên có thể chấm dứt hợp đồng nếu báo trước bằng văn bản 30 ngày.' },
+            { id: 'v116', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'subsidiary', ipa: '/səbˈsɪd.i.er.i/', pos: 'n', mean: 'công ty con', ex: 'The electronics giant opened a new subsidiary in Vietnam.', exVi: 'Tập đoàn điện tử đã mở một công ty con mới tại Việt Nam.' },
+            { id: 'v117', level: '500-650+', cat: 'Hợp đồng & Kinh doanh', word: 'collaborate', ipa: '/kəˈlæb.ə.reɪt/', pos: 'v', mean: 'hợp tác, cộng tác (+ with)', ex: 'Our engineers collaborated with university researchers on this battery.', exVi: 'Các kỹ sư của chúng tôi hợp tác với nhà nghiên cứu đại học về loại pin này.' },
+
+            // 4B. Nhân sự & Tuyển dụng (mở rộng)
+            { id: 'v118', level: '0-350', cat: 'Nhân sự & Tuyển dụng', word: 'salary', ipa: '/ˈsæl.ɚ.i/', pos: 'n', mean: 'tiền lương (theo tháng/năm)', ex: 'The job offers a starting salary of $3,000 per month.', exVi: 'Công việc mang lại mức lương khởi điểm 3.000 đô la mỗi tháng.' },
+            { id: 'v119', level: '0-350', cat: 'Nhân sự & Tuyển dụng', word: 'resume', ipa: '/ˈrez.ə.meɪ/', pos: 'n', mean: 'sơ yếu lý lịch ứng tuyển (CV)', ex: 'Send your updated resume and cover letter to our HR email.', exVi: 'Gửi CV cập nhật và thư xin việc tới email nhân sự của chúng tôi.' },
+            { id: 'v120', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'benefit', ipa: '/ˈben.ə.fɪt/', pos: 'n/v', mean: 'phúc lợi, lợi ích; hưởng lợi', ex: 'Paid vacation and dental care are included in our benefits package.', exVi: 'Nghỉ phép có lương và chăm sóc nha khoa nằm trong gói phúc lợi của chúng tôi.' },
+            { id: 'v121', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'intern', ipa: '/ˈɪn.tɝːn/', pos: 'n', mean: 'thực tập sinh', ex: 'Two summer interns assisted the marketing team with social media.', exVi: 'Hai thực tập sinh mùa hè đã hỗ trợ nhóm marketing về mạng xã hội.' },
+            { id: 'v122', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'retire', ipa: '/rɪˈtaɪr/', pos: 'v', mean: 'nghỉ hưu', ex: 'Mr. Hoang will retire next month after thirty years of service.', exVi: 'Ông Hoàng sẽ nghỉ hưu vào tháng tới sau ba mươi năm cống hiến.' },
+            { id: 'v123', level: '350-500', cat: 'Nhân sự & Tuyển dụng', word: 'overtime', ipa: '/ˈoʊ.vɚ.taɪm/', pos: 'n/adv', mean: 'làm thêm giờ, tăng ca', ex: 'Staff who work overtime on holidays receive double pay.', exVi: 'Nhân viên làm thêm giờ vào ngày lễ được hưởng lương gấp đôi.' },
+            { id: 'v124', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'qualification', ipa: '/ˌkwɑː.lə.fəˈkeɪ.ʃən/', pos: 'n', mean: 'trình độ chuyên môn, bằng cấp', ex: 'Strong analytical skills are a key qualification for this role.', exVi: 'Kỹ năng phân tích vững vàng là tiêu chuẩn then chốt cho vị trí này.' },
+            { id: 'v125', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'probation', ipa: '/proʊˈbeɪ.ʃən/', pos: 'n', mean: 'thời gian thử việc', ex: 'All newly hired staff complete a two-month probation period.', exVi: 'Tất cả nhân viên mới tuyển đều trải qua giai đoạn thử việc hai tháng.' },
+            { id: 'v126', level: '500-650+', cat: 'Nhân sự & Tuyển dụng', word: 'payroll', ipa: '/ˈpeɪ.roʊl/', pos: 'n', mean: 'bảng lương, quỹ lương công ty', ex: 'Accounting processes the monthly payroll on the twenty-fifth.', exVi: 'Phòng kế toán xử lý bảng lương hàng tháng vào ngày 25.' },
+
+            // 5B. Tài chính & Kế toán (mở rộng)
+            { id: 'v127', level: '0-350', cat: 'Tài chính & Kế toán', word: 'expense', ipa: '/ɪkˈspens/', pos: 'n', mean: 'chi phí, khoản chi tiêu', ex: 'Keep all meal receipts to claim your business travel expenses.', exVi: 'Giữ lại toàn bộ hóa đơn ăn uống để thanh toán chi phí công tác.' },
+            { id: 'v128', level: '0-350', cat: 'Tài chính & Kế toán', word: 'profit', ipa: '/ˈprɑː.fɪt/', pos: 'n', mean: 'lợi nhuận', ex: 'The cafe reported a steady profit during its first year.', exVi: 'Quán cà phê ghi nhận lợi nhuận ổn định trong năm đầu tiên.' },
+            { id: 'v129', level: '350-500', cat: 'Tài chính & Kế toán', word: 'accountant', ipa: '/əˈkaʊn.t̬ənt/', pos: 'n', mean: 'kế toán viên', ex: 'Our senior accountant prepares the quarterly tax filings.', exVi: 'Kế toán trưởng của chúng tôi chuẩn bị hồ sơ kê khai thuế theo quý.' },
+            { id: 'v130', level: '350-500', cat: 'Tài chính & Kế toán', word: 'invest', ipa: '/ɪnˈvest/', pos: 'v', mean: 'đầu tư (+ in)', ex: 'The company decided to invest heavily in renewable energy.', exVi: 'Công ty quyết định đầu tư mạnh vào năng lượng tái tạo.' },
+            { id: 'v131', level: '350-500', cat: 'Tài chính & Kế toán', word: 'refund', ipa: '/ˈriː.fʌnd/', pos: 'n/v', mean: 'tiền hoàn lại; hoàn tiền', ex: 'Canceled tickets are eligible for a full refund within seven days.', exVi: 'Vé bị hủy đủ điều kiện hoàn tiền toàn bộ trong vòng bảy ngày.' },
+            { id: 'v132', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'fiscal', ipa: '/ˈfɪs.kəl/', pos: 'adj', mean: 'thuộc về tài chính, tài khóa', ex: 'Our fiscal year begins on April 1 and ends on March 31.', exVi: 'Năm tài khóa của chúng tôi bắt đầu từ 1/4 và kết thúc ngày 31/3.' },
+            { id: 'v133', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'dividend', ipa: '/ˈdɪv.ə.dend/', pos: 'n', mean: 'cổ tức', ex: 'Shareholders will receive a higher dividend this quarter.', exVi: 'Các cổ đông sẽ nhận mức cổ tức cao hơn trong quý này.' },
+            { id: 'v134', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'overdue', ipa: '/ˌoʊ.vɚˈduː/', pos: 'adj', mean: 'quá hạn (thanh toán, trả sách)', ex: 'A late fee applies to any invoice more than 15 days overdue.', exVi: 'Phí trễ hạn áp dụng cho mọi hóa đơn quá hạn hơn 15 ngày.' },
+            { id: 'v135', level: '500-650+', cat: 'Tài chính & Kế toán', word: 'deduct', ipa: '/dɪˈdʌkt/', pos: 'v', mean: 'khấu trừ, trừ đi (thuế, chi phí)', ex: 'Parking fees are automatically deducted from monthly paychecks.', exVi: 'Phí gửi xe được tự động khấu trừ từ bảng lương hàng tháng.' },
+
+            // 6B. Công tác & Du lịch (mở rộng)
+            { id: 'v136', level: '0-350', cat: 'Công tác & Du lịch', word: 'passenger', ipa: '/ˈpæs.ən.dʒɚ/', pos: 'n', mean: 'hành khách', ex: 'All passengers must fasten their seatbelts prior to takeoff.', exVi: 'Tất cả hành khách phải thắt dây an toàn trước khi cất cánh.' },
+            { id: 'v137', level: '0-350', cat: 'Công tác & Du lịch', word: 'arrival', ipa: '/əˈraɪ.vəl/', pos: 'n', mean: 'sự đến nơi, giờ đến', ex: 'Please check the monitor for updated flight arrival times.', exVi: 'Vui lòng kiểm tra màn hình để xem giờ hạ cánh cập nhật.' },
+            { id: 'v138', level: '350-500', cat: 'Công tác & Du lịch', word: 'terminal', ipa: '/ˈtɝː.mə.nəl/', pos: 'n', mean: 'nhà ga (sân bay, bến xe)', ex: 'International flights depart from Terminal 2.', exVi: 'Các chuyến bay quốc tế khởi hành từ Nhà ga số 2.' },
+            { id: 'v139', level: '350-500', cat: 'Công tác & Du lịch', word: 'shuttle', ipa: '/ˈʃʌt̬.əl/', pos: 'n', mean: 'xe buýt trung chuyển (đưa đón)', ex: 'A free hotel shuttle runs between the airport and the resort.', exVi: 'Xe trung chuyển miễn phí của khách sạn chạy giữa sân bay và khu nghỉ dưỡng.' },
+            { id: 'v140', level: '350-500', cat: 'Công tác & Du lịch', word: 'customs', ipa: '/ˈkʌs.təmz/', pos: 'n', mean: 'hải quan', ex: 'Travelers must declare commercial goods when passing through customs.', exVi: 'Khách du lịch phải khai báo hàng hóa thương mại khi qua hải quan.' },
+            { id: 'v141', level: '350-500', cat: 'Công tác & Du lịch', word: 'fare', ipa: '/fer/', pos: 'n', mean: 'tiền vé (tàu, xe, máy bay)', ex: 'Train fares are significantly lower if booked two weeks in advance.', exVi: 'Giá vé tàu rẻ hơn đáng kể nếu đặt trước hai tuần.' },
+            { id: 'v142', level: '500-650+', cat: 'Công tác & Du lịch', word: 'excursion', ipa: '/ɪkˈskɝː.ʒən/', pos: 'n', mean: 'chuyến tham quan ngắn ngày', ex: 'The resort organizes a guided boat excursion to nearby islands.', exVi: 'Khu nghỉ dưỡng tổ chức chuyến tham quan bằng thuyền tới các đảo gần đó.' },
+            { id: 'v143', level: '500-650+', cat: 'Công tác & Du lịch', word: 'concierge', ipa: '/ˌkɑːn.siˈerʒ/', pos: 'n', mean: 'nhân viên hỗ trợ khách tại sảnh khách sạn', ex: 'Ask the hotel concierge to recommend a quiet seafood restaurant.', exVi: 'Hãy nhờ nhân viên sảnh khách sạn gợi ý một nhà hàng hải sản yên tĩnh.' },
+            { id: 'v144', level: '500-650+', cat: 'Công tác & Du lịch', word: 'occupancy', ipa: '/ˈɑːk.jə.pən.si/', pos: 'n', mean: 'tỷ lệ lấp đầy (phòng khách sạn/tòa nhà)', ex: 'Hotel occupancy reached 95 percent during the national holiday.', exVi: 'Tỷ lệ lấp đầy phòng khách sạn đạt 95% trong dịp lễ quốc gia.' },
+
+            // 7B. Vận chuyển & Sản xuất (mở rộng)
+            { id: 'v145', level: '0-350', cat: 'Vận chuyển & Sản xuất', word: 'deliver', ipa: '/dɪˈlɪv.ɚ/', pos: 'v', mean: 'giao hàng; trình bày (bài phát biểu)', ex: 'The courier will deliver the replacement parts before noon.', exVi: 'Nhân viên chuyển phát sẽ giao linh kiện thay thế trước buổi trưa.' },
+            { id: 'v146', level: '0-350', cat: 'Vận chuyển & Sản xuất', word: 'package', ipa: '/ˈpæk.ɪdʒ/', pos: 'n/v', mean: 'kiện hàng, gói hàng; đóng gói', ex: 'A heavy package addressed to the IT team arrived at reception.', exVi: 'Một kiện hàng nặng gửi cho đội IT vừa tới quầy lễ tân.' },
+            { id: 'v147', level: '350-500', cat: 'Vận chuyển & Sản xuất', word: 'freight', ipa: '/freɪt/', pos: 'n', mean: 'hàng hóa vận chuyển (đường biển/hàng không/tàu)', ex: 'Shipping heavy machinery by sea freight reduces transportation costs.', exVi: 'Vận chuyển máy móc nặng bằng đường biển giúp giảm chi phí.' },
+            { id: 'v148', level: '350-500', cat: 'Vận chuyển & Sản xuất', word: 'storage', ipa: '/ˈstɔːr.ɪdʒ/', pos: 'n', mean: 'sự lưu trữ, kho chứa', ex: 'We rented additional cold storage space for seasonal produce.', exVi: 'Chúng tôi thuê thêm kho lạnh cho nông sản theo mùa.' },
+            { id: 'v149', level: '350-500', cat: 'Vận chuyển & Sản xuất', word: 'facility', ipa: '/fəˈsɪl.ə.t̬i/', pos: 'n', mean: 'cơ sở vật chất, nhà xưởng', ex: 'The new manufacturing facility uses solar panels for electricity.', exVi: 'Nhà xưởng sản xuất mới sử dụng tấm pin mặt trời để phát điện.' },
+            { id: 'v150', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'logistics', ipa: '/ləˈdʒɪs.tɪks/', pos: 'n', mean: 'hậu cần, điều phối vận tải', ex: 'She manages global supply chain logistics for an apparel brand.', exVi: 'Cô ấy quản lý hậu cần chuỗi cung ứng toàn cầu cho một hãng thời trang.' },
+            { id: 'v151', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'dispatch', ipa: '/dɪˈspætʃ/', pos: 'v/n', mean: 'gửi đi, điều phối (hàng hóa/xe)', ex: 'All online orders placed before 2 P.M. are dispatched the same day.', exVi: 'Mọi đơn đặt trực tuyến trước 2 giờ chiều được gửi đi ngay trong ngày.' },
+            { id: 'v152', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'shortage', ipa: '/ˈʃɔːr.t̬ɪdʒ/', pos: 'n', mean: 'sự thiếu hụt (nguyên liệu, nhân lực)', ex: 'A global chip shortage slowed down smartphone production.', exVi: 'Sự thiếu hụt chip toàn cầu làm chậm quá trình sản xuất điện thoại.' },
+            { id: 'v153', level: '500-650+', cat: 'Vận chuyển & Sản xuất', word: 'durable', ipa: '/ˈdʊr.ə.bəl/', pos: 'adj', mean: 'bền bỉ, lâu hỏng', ex: 'These outdoor chairs are made from lightweight yet durable aluminum.', exVi: 'Những chiếc ghế ngoài trời này làm từ nhôm nhẹ nhưng rất bền.' },
+
+            // 8B. Marketing & Sản phẩm (mở rộng)
+            { id: 'v154', level: '0-350', cat: 'Marketing & Sản phẩm', word: 'discount', ipa: '/ˈdɪs.kaʊnt/', pos: 'n/v', mean: 'giảm giá, chiết khấu', ex: 'Members enjoy a 15% discount on all bookstore purchases.', exVi: 'Thành viên được hưởng chiết khấu 15% cho mọi đơn mua tại hiệu sách.' },
+            { id: 'v155', level: '0-350', cat: 'Marketing & Sản phẩm', word: 'customer', ipa: '/ˈkʌs.tə.mɚ/', pos: 'n', mean: 'khách hàng (= client, consumer)', ex: 'Friendly service keeps customers returning to our coffee shop.', exVi: 'Dịch vụ thân thiện giúp khách hàng quay lại quán cà phê của chúng tôi.' },
+            { id: 'v156', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'campaign', ipa: '/kæmˈpeɪn/', pos: 'n', mean: 'chiến dịch (quảng cáo, truyền thông)', ex: 'Our holiday advertising campaign boosted online traffic by 40%.', exVi: 'Chiến dịch quảng cáo dịp lễ giúp tăng lượng truy cập web thêm 40%.' },
+            { id: 'v157', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'survey', ipa: '/ˈsɝː.veɪ/', pos: 'n/v', mean: 'cuộc khảo sát; khảo sát', ex: 'Please complete this brief survey to help us improve our app.', exVi: 'Vui lòng hoàn thành khảo sát ngắn này để giúp chúng tôi cải thiện ứng dụng.' },
+            { id: 'v158', level: '350-500', cat: 'Marketing & Sản phẩm', word: 'brand', ipa: '/brænd/', pos: 'n', mean: 'thương hiệu, nhãn hiệu', ex: 'Clear packaging helped strengthen brand recognition among young buyers.', exVi: 'Bao bì rõ nét giúp tăng độ nhận diện thương hiệu trong giới trẻ.' },
+            { id: 'v159', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'endorse', ipa: '/ɪnˈdɔːrs/', pos: 'v', mean: 'quảng bá, chứng thực (sản phẩm)', ex: 'A famous tennis player was hired to endorse the new sports drink.', exVi: 'Một tay vợt nổi tiếng được thuê để quảng bá cho loại nước thể thao mới.' },
+            { id: 'v160', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'demographic', ipa: '/ˌdem.əˈɡræf.ɪk/', pos: 'n/adj', mean: 'nhân khẩu học, nhóm khách hàng mục tiêu', ex: 'The ad targets a younger demographic aged 18 to 30.', exVi: 'Quảng cáo nhắm vào nhóm khách hàng trẻ từ 18 đến 30 tuổi.' },
+            { id: 'v161', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'retail', ipa: '/ˈriː.teɪl/', pos: 'n/adj', mean: 'bán lẻ (trái nghĩa: wholesale - bán sỉ)', ex: 'Our headphones are sold both online and in major retail stores.', exVi: 'Tai nghe của chúng tôi được bán cả trực tuyến lẫn tại các cửa hàng bán lẻ lớn.' },
+            { id: 'v162', level: '500-650+', cat: 'Marketing & Sản phẩm', word: 'exclusive', ipa: '/ɪkˈskluː.sɪv/', pos: 'adj', mean: 'độc quyền, dành riêng', ex: 'Newsletter subscribers get exclusive early access to the summer sale.', exVi: 'Người đăng ký bản tin được quyền tiếp cận sớm độc quyền đợt giảm giá mùa hè.' },
+
+            // 9B. Công nghệ & Thiết bị (mở rộng)
+            { id: 'v163', level: '0-350', cat: 'Công nghệ & Thiết bị', word: 'device', ipa: '/dɪˈvaɪs/', pos: 'n', mean: 'thiết bị (điện tử, cầm tay)', ex: 'Please switch all mobile devices to silent mode during the talk.', exVi: 'Vui lòng chuyển mọi thiết bị di động sang chế độ im lặng trong buổi nói chuyện.' },
+            { id: 'v164', level: '0-350', cat: 'Công nghệ & Thiết bị', word: 'password', ipa: '/ˈpæs.wɝːd/', pos: 'n', mean: 'mật khẩu', ex: 'For security reasons, change your network password every 90 days.', exVi: 'Vì lý do bảo mật, hãy đổi mật khẩu mạng sau mỗi 90 ngày.' },
+            { id: 'v165', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'software', ipa: '/ˈsɑːft.wer/', pos: 'n', mean: 'phần mềm (không đếm được)', ex: 'The design studio purchased licenses for new 3D modeling software.', exVi: 'Studio thiết kế đã mua bản quyền phần mềm dựng hình 3D mới.' },
+            { id: 'v166', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'technician', ipa: '/tekˈnɪʃ.ən/', pos: 'n', mean: 'kỹ thuật viên', ex: 'A technician will arrive at 10 A.M. to repair the photocopier.', exVi: 'Một kỹ thuật viên sẽ đến lúc 10 giờ sáng để sửa máy photocopy.' },
+            { id: 'v167', level: '350-500', cat: 'Công nghệ & Thiết bị', word: 'database', ipa: '/ˈdeɪ.t̬ə.beɪs/', pos: 'n', mean: 'cơ sở dữ liệu', ex: 'All client contact records are stored in a secure cloud database.', exVi: 'Mọi thông tin liên hệ khách hàng được lưu trong cơ sở dữ liệu đám mây bảo mật.' },
+            { id: 'v168', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'troubleshoot', ipa: '/ˈtrʌb.əl.ʃuːt/', pos: 'v', mean: 'khắc phục sự cố, tìm và sửa lỗi', ex: 'Our IT helpdesk can troubleshoot most Wi-Fi errors remotely.', exVi: 'Bộ phận hỗ trợ IT có thể khắc phục hầu hết lỗi Wi-Fi từ xa.' },
+            { id: 'v169', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'automate', ipa: '/ˈɑː.t̬ə.meɪt/', pos: 'v', mean: 'tự động hóa', ex: 'We automated our monthly invoicing to save ten hours per week.', exVi: 'Chúng tôi tự động hóa việc xuất hóa đơn tháng để tiết kiệm mười giờ mỗi tuần.' },
+            { id: 'v170', level: '500-650+', cat: 'Công nghệ & Thiết bị', word: 'cutting-edge', ipa: '/ˌkʌt̬.ɪŋˈedʒ/', pos: 'adj', mean: 'tiên tiến nhất, hiện đại bậc nhất', ex: 'The hospital invested in cutting-edge diagnostic imaging machines.', exVi: 'Bệnh viện đã đầu tư các máy chẩn đoán hình ảnh tiên tiến bậc nhất.' },
+
+            // 10B. Hội nghị & Khách hàng (mở rộng)
+            { id: 'v171', level: '0-350', cat: 'Hội nghị & Khách hàng', word: 'conference', ipa: '/ˈkɑːn.fɚ.əns/', pos: 'n', mean: 'hội nghị, hội thảo lớn', ex: 'Over 600 doctors attended the international medical conference.', exVi: 'Hơn 600 bác sĩ đã tham dự hội nghị y khoa quốc tế.' },
+            { id: 'v172', level: '0-350', cat: 'Hội nghị & Khách hàng', word: 'speaker', ipa: '/ˈspiː.kɚ/', pos: 'n', mean: 'diễn giả; cái loa', ex: 'Our guest speaker will answer questions after the presentation.', exVi: 'Diễn giả khách mời sẽ giải đáp thắc mắc sau bài thuyết trình.' },
+            { id: 'v173', level: '350-500', cat: 'Hội nghị & Khách hàng', word: 'workshop', ipa: '/ˈwɝːk.ʃɑːp/', pos: 'n', mean: 'buổi tập huấn, hội thảo chuyên đề', ex: 'Seats for the Excel skills workshop are limited to thirty people.', exVi: 'Chỗ ngồi cho buổi tập huấn kỹ năng Excel giới hạn tối đa ba mươi người.' },
+            { id: 'v174', level: '350-500', cat: 'Hội nghị & Khách hàng', word: 'exhibition', ipa: '/ˌek.səˈbɪʃ.ən/', pos: 'n', mean: 'cuộc triển lãm', ex: 'The photography exhibition opens to the public this Saturday.', exVi: 'Triển lãm nhiếp ảnh mở cửa đón công chúng vào thứ Bảy này.' },
+            { id: 'v175', level: '350-500', cat: 'Hội nghị & Khách hàng', word: 'complaint', ipa: '/kəmˈpleɪnt/', pos: 'n', mean: 'lời phàn nàn, khiếu nại', ex: 'The store manager personally addressed the customer’s complaint.', exVi: 'Quản lý cửa hàng đã trực tiếp giải quyết khiếu nại của khách.' },
+            { id: 'v176', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'auditorium', ipa: '/ˌɑː.dəˈtɔːr.i.əm/', pos: 'n', mean: 'khán phòng, hội trường lớn', ex: 'The awards ceremony will take place in the main auditorium.', exVi: 'Lễ trao giải sẽ diễn ra tại khán phòng chính.' },
+            { id: 'v177', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'moderator', ipa: '/ˈmɑː.də.reɪ.t̬ɚ/', pos: 'n', mean: 'người điều phối (tọa đàm, thảo luận)', ex: 'The moderator kept the panel discussion strictly on schedule.', exVi: 'Người điều phối giữ cho phiên tọa đàm diễn ra đúng lịch trình.' },
+            { id: 'v178', level: '500-650+', cat: 'Hội nghị & Khách hàng', word: 'compensate', ipa: '/ˈkɑːm.pən.seɪt/', pos: 'v', mean: 'bồi thường, đền bù (+ for)', ex: 'The airline offered vouchers to compensate passengers for the delay.', exVi: 'Hãng hàng không tặng phiếu ưu đãi để bồi thường cho hành khách vì chuyến bay trễ.' },
+
+            // 11. Nhà hàng & Dịch vụ (Chủ đề mới — xuất hiện dày đặc trong Part 1, 2, 3, 7)
+            { id: 'v179', level: '0-350', cat: 'Nhà hàng & Dịch vụ', word: 'menu', ipa: '/ˈmen.juː/', pos: 'n', mean: 'thực đơn', ex: 'Our seasonal menu features fresh local vegetables and seafood.', exVi: 'Thực đơn theo mùa của chúng tôi có rau tươi địa phương và hải sản.' },
+            { id: 'v180', level: '0-350', cat: 'Nhà hàng & Dịch vụ', word: 'server', ipa: '/ˈsɝː.vɚ/', pos: 'n', mean: 'nhân viên phục vụ bàn; máy chủ', ex: 'The server brought our appetizers within ten minutes.', exVi: 'Nhân viên phục vụ đã mang món khai vị ra trong vòng mười phút.' },
+            { id: 'v181', level: '0-350', cat: 'Nhà hàng & Dịch vụ', word: 'ingredient', ipa: '/ɪnˈɡriː.di.ənt/', pos: 'n', mean: 'nguyên liệu, thành phần nấu ăn', ex: 'The bakery uses only organic ingredients in its pastries.', exVi: 'Tiệm bánh chỉ sử dụng nguyên liệu hữu cơ cho các loại bánh ngọt.' },
+            { id: 'v182', level: '350-500', cat: 'Nhà hàng & Dịch vụ', word: 'catering', ipa: '/ˈkeɪ.t̬ɚ.ɪŋ/', pos: 'n', mean: 'dịch vụ cung cấp tiệc / đồ ăn sự kiện', ex: 'We hired a local catering company for the annual office banquet.', exVi: 'Chúng tôi thuê một công ty đặt tiệc địa phương cho bữa tiệc cuối năm.' },
+            { id: 'v183', level: '350-500', cat: 'Nhà hàng & Dịch vụ', word: 'beverage', ipa: '/ˈbev.ɚ.ɪdʒ/', pos: 'n', mean: 'đồ uống, thức uống', ex: 'Hot and cold beverages are available at the cafe counter.', exVi: 'Đồ uống nóng và lạnh luôn có sẵn tại quầy cà phê.' },
+            { id: 'v184', level: '350-500', cat: 'Nhà hàng & Dịch vụ', word: 'specialty', ipa: '/ˈspeʃ.əl.ti/', pos: 'n', mean: 'món đặc sản; chuyên môn', ex: 'Grilled salmon with herb sauce is the chef’s specialty.', exVi: 'Cá hồi nướng sốt thảo mộc là món đặc sản của bếp trưởng.' },
+            { id: 'v185', level: '350-500', cat: 'Nhà hàng & Dịch vụ', word: 'banquet', ipa: '/ˈbæŋ.kwət/', pos: 'n', mean: 'bữa tiệc lớn, yến tiệc', ex: 'Over 200 guests attended the retirement banquet on Saturday night.', exVi: 'Hơn 200 khách đã tham dự bữa tiệc chia tay nghỉ hưu tối thứ Bảy.' },
+            { id: 'v186', level: '500-650+', cat: 'Nhà hàng & Dịch vụ', word: 'cuisine', ipa: '/kwɪˈziːn/', pos: 'n', mean: 'ẩm thực, phong cách nấu nướng', ex: 'The new downtown restaurant specializes in traditional Vietnamese cuisine.', exVi: 'Nhà hàng mới ở trung tâm chuyên về ẩm thực truyền thống Việt Nam.' },
+            { id: 'v187', level: '500-650+', cat: 'Nhà hàng & Dịch vụ', word: 'dietary', ipa: '/ˈdaɪ.ə.ter.i/', pos: 'adj', mean: 'thuộc về chế độ ăn uống', ex: 'Please inform us in advance of any allergies or dietary restrictions.', exVi: 'Vui lòng báo trước cho chúng tôi về mọi dị ứng hoặc kiêng khem ăn uống.' },
+            { id: 'v188', level: '500-650+', cat: 'Nhà hàng & Dịch vụ', word: 'ambiance', ipa: '/ˈæm.bi.əns/', pos: 'n', mean: 'không gian, bầu không khí (nhà hàng)', ex: 'Diners praised the restaurant for its warm lighting and cozy ambiance.', exVi: 'Thực khách khen ngợi nhà hàng vì ánh đèn ấm áp và không gian ấm cúng.' },
+            { id: 'v189', level: '500-650+', cat: 'Nhà hàng & Dịch vụ', word: 'gratuity', ipa: '/ɡrəˈtuː.ə.t̬i/', pos: 'n', mean: 'tiền boa, phí phục vụ (= tip)', ex: 'An automatic 15% gratuity is added for groups of six or more.', exVi: 'Phí phục vụ tự động 15% được cộng thêm cho nhóm từ sáu người trở lên.' },
+
+            // 12. Bất động sản, Y tế & Đời sống (Chủ đề mới — cực hay gặp ở Part 4 & Part 7)
+            { id: 'v190', level: '0-350', cat: 'Bất động sản & Đời sống', word: 'rent', ipa: '/rent/', pos: 'v/n', mean: 'thuê; tiền thuê nhà/văn phòng', ex: 'Monthly rent includes water, parking, and building security.', exVi: 'Tiền thuê hàng tháng đã bao gồm nước, gửi xe và bảo vệ tòa nhà.' },
+            { id: 'v191', level: '0-350', cat: 'Bất động sản & Đời sống', word: 'repair', ipa: '/rɪˈper/', pos: 'v/n', mean: 'sửa chữa (= fix)', ex: 'Technicians will repair the air conditioning unit this afternoon.', exVi: 'Kỹ thuật viên sẽ sửa máy điều hòa vào chiều nay.' },
+            { id: 'v192', level: '0-350', cat: 'Bất động sản & Đời sống', word: 'clinic', ipa: '/ˈklɪn.ɪk/', pos: 'n', mean: 'phòng khám', ex: 'The dental clinic is open from 8 A.M. to 6 P.M. on weekdays.', exVi: 'Phòng khám nha khoa mở cửa từ 8 giờ sáng đến 6 giờ chiều các ngày trong tuần.' },
+            { id: 'v193', level: '350-500', cat: 'Bất động sản & Đời sống', word: 'tenant', ipa: '/ˈten.ənt/', pos: 'n', mean: 'người thuê nhà / văn phòng', ex: 'Building tenants are advised to use the rear entrance during painting.', exVi: 'Khách thuê tòa nhà được khuyên dùng lối vào phía sau khi đang sơn sửa.' },
+            { id: 'v194', level: '350-500', cat: 'Bất động sản & Đời sống', word: 'lease', ipa: '/liːs/', pos: 'n/v', mean: 'hợp đồng thuê; cho thuê', ex: 'Our current office lease will expire at the end of December.', exVi: 'Hợp đồng thuê văn phòng hiện tại của chúng tôi sẽ hết hạn vào cuối tháng 12.' },
+            { id: 'v195', level: '350-500', cat: 'Bất động sản & Đời sống', word: 'renovate', ipa: '/ˈren.ə.veɪt/', pos: 'v', mean: 'cải tạo, tu sửa (tòa nhà, phòng)', ex: 'The city plans to renovate the historic library next spring.', exVi: 'Thành phố dự định cải tạo thư viện lịch sử vào mùa xuân tới.' },
+            { id: 'v196', level: '350-500', cat: 'Bất động sản & Đời sống', word: 'property', ipa: '/ˈprɑː.pɚ.t̬i/', pos: 'n', mean: 'bất động sản, tài sản', ex: 'Commercial property prices downtown have risen steadily this year.', exVi: 'Giá bất động sản thương mại ở trung tâm tăng đều trong năm nay.' },
+            { id: 'v197', level: '350-500', cat: 'Bất động sản & Đời sống', word: 'prescription', ipa: '/prɪˈskrɪp.ʃən/', pos: 'n', mean: 'đơn thuốc (bác sĩ kê)', ex: 'You can pick up your prescription at the pharmacy across the street.', exVi: 'Bạn có thể lấy thuốc theo đơn tại hiệu thuốc bên kia đường.' },
+            { id: 'v198', level: '500-650+', cat: 'Bất động sản & Đời sống', word: 'premises', ipa: '/ˈprem.ɪ.sɪz/', pos: 'n (pl)', mean: 'khuôn viên, cơ sở (công ty, tòa nhà)', ex: 'Smoking is strictly prohibited anywhere on company premises.', exVi: 'Hút thuốc bị nghiêm cấm ở mọi nơi trong khuôn viên công ty.' },
+            { id: 'v199', level: '500-650+', cat: 'Bất động sản & Đời sống', word: 'utilities', ipa: '/juːˈtɪl.ə.t̬iz/', pos: 'n (pl)', mean: 'tiện ích sinh hoạt (điện, nước, gas)', ex: 'Tenants are responsible for paying their own monthly utilities.', exVi: 'Người thuê nhà chịu trách nhiệm tự thanh toán tiền điện nước hàng tháng.' },
+            { id: 'v200', level: '500-650+', cat: 'Bất động sản & Đời sống', word: 'relocate', ipa: '/ˌriːˈloʊ.keɪt/', pos: 'v', mean: 'chuyển địa điểm, di dời trụ sở', ex: 'The company decided to relocate its main office to a larger tower.', exVi: 'Công ty quyết định chuyển văn phòng chính sang một tòa nhà lớn hơn.' }
+        ];
+// ... existing code ... -->
+        let activeVocabCat = 'Tất cả';
+        let activeVocabLevel = 'ALL';
+        let activeVocabStatus = 'ALL';
+        let hideVocabMeaning = false;
+        let activeGrammarLevel = 'ALL';
+// ... existing code ... -->
+                    badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+                    barClass: 'bg-emerald-500',
+                    desc: 'Nắm 4 chuyên đề ngữ pháp gốc (Đại từ, Danh từ, Thì cơ bản, Giới từ), kho từ vựng sơ cấp nền tảng & nghe Part 1–2 cơ bản.',
+                    testId: 'test-foundation-350'
+                },
+                {
+                    level: '350-500',
+                    badge: 'Chặng 2 • 350 → 500',
+                    title: 'Củng cố Cấu trúc & Đọc đoạn đơn',
+                    badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
+                    barClass: 'bg-sky-500',
+                    desc: 'Thành thạo 5 chuyên đề trọng tâm (Từ loại, S-V, So sánh, To-V/V-ing, Bị động), từ vựng kinh doanh & đọc hiểu Part 6–7 cơ bản.',
+                    testId: 'test-mid-500'
+                },
+                {
+                    level: '500-650+',
+                    badge: 'Chặng 3 • 500 → 650+',
+                    title: 'Bứt phá Bẫy ETS & Đề tổng hợp',
+                    badgeClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300',
+                    barClass: 'bg-indigo-500',
+                    desc: 'Làm chủ 5 chuyên đề nâng cao (Liên từ, MĐQH rút gọn, Phân từ, Đảo ngữ, Giả định), nghe Part 3–4 & đọc kép Part 7.',
+                    testId: 'test-mini-650'
+                }
+            ];
+
+            container.innerHTML = stages.map(s => {
+                const stageVocab = VOCAB_DATA.filter(v => v.level === s.level);
+                const doneVocab = stageVocab.filter(v => appState.masteredVocab.includes(v.id)).length;
+                const stageGram = GRAMMAR_MODULES.filter(g => g.level === s.level);
+                const doneGram = stageGram.filter(g => appState.studiedGrammar.includes(g.id)).length;
+                const totalItems = stageVocab.length + stageGram.length;
+                const doneItems = doneVocab + doneGram;
+                const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${s.badgeClass}">${s.badge}</span>
+                                <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${pct}%</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">${s.title}</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${s.desc}</p>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 mt-3 overflow-hidden">
+                                <div class="${s.barClass} h-1.5 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                                Từ vựng: <strong>${doneVocab}/${stageVocab.length}</strong> • Ngữ pháp: <strong>${doneGram}/${stageGram.length}</strong>
+                            </p>
+                        </div>
+                        <div class="flex gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                            <button onclick="openStageCurriculum('${s.level}')" class="flex-1 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100">Học chặng này</button>
+                            <button onclick="launchTestById('${s.testId}')" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">Test chặng</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openStageCurriculum(level) {
+            activeGrammarLevel = level;
+            activeVocabLevel = level;
+            switchTab('topics');
+            switchTopicSubTab('grammar');
+            renderGrammarSection();
+            renderVocabSection();
+        }
+
+        function updateAllCountsAndDashboard() {
+            // Sidebar badge
+            const sidebarLogCount = document.getElementById('sidebar-log-count');
+            if (sidebarLogCount) sidebarLogCount.textContent = appState.logs.length;
+
+            // Estimated score
+            const est = calculateEstimatedScore();
+            document.getElementById('dash-est-score').textContent = est;
+            const barPct = Math.min(100, Math.round((est / 650) * 100));
+            document.getElementById('dash-score-bar').style.width = barPct + '%';
+            const gapEl = document.getElementById('dash-score-gap');
+            if (est >= 650) {
+                gapEl.textContent = 'Xuất sắc! Bạn đã đạt ngưỡng mục tiêu 650+!';
+            } else if (est < 350) {
+                gapEl.textContent = `Chặng 1 (0–350): Cần thêm ${650 - est} điểm tới 650+`;
+            } else if (est < 500) {
+                gapEl.textContent = `Chặng 2 (350–500): Cần thêm ${650 - est} điểm tới 650+`;
+            } else {
+                gapEl.textContent = `Chặng 3 (500–650+): Chỉ còn ${650 - est} điểm nữa!`;
+            }
+
+            // Metrics
+            document.getElementById('dash-streak').textContent = appState.streak || 1;
+            document.getElementById('dash-vocab-count').textContent = appState.masteredVocab.length;
+            document.getElementById('dash-vocab-total').textContent = '/' + VOCAB_DATA.length;
+            const gramEl = document.getElementById('dash-grammar-count');
+            if (gramEl) gramEl.textContent = appState.studiedGrammar.length;
+            document.getElementById('dash-test-count').textContent = appState.testHistory.length;
+            document.getElementById('dash-log-count').textContent = appState.logs.length;
+
+            const avgAcc = appState.testHistory.length > 0
+                ? Math.round(appState.testHistory.reduce((s, t) => s + t.percent, 0) / appState.testHistory.length)
+                : 0;
+            document.getElementById('dash-avg-acc').textContent = avgAcc + '%';
+
+            // Render 3-Stage Roadmap
+            renderRoadmapStages();
+
+            // Today date
+            const todayStr = getTodayStr();
+            document.getElementById('today-date-label').textContent = 'Ngày ' + new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+            // Daily Checklist
+            const checkedIds = appState.dailyChecks[todayStr] || [];
+            document.getElementById('daily-progress-badge').textContent = `${checkedIds.length}/${DAILY_TASKS_TEMPLATE.length} hoàn thành`;
+
+            const listEl = document.getElementById('daily-checklist-container');
+            listEl.innerHTML = DAILY_TASKS_TEMPLATE.map(task => {
+                const isDone = checkedIds.includes(task.id);
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${isDone ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800'}">
+                        <label class="flex items-center gap-3 cursor-pointer flex-1">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDailyTask('${task.id}', '${task.label.replace(/'/g, "\\'")}')" class="w-5 h-5 rounded-md accent-indigo-600 cursor-pointer shrink-0">
+                            <span class="text-sm font-medium ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200'}">${task.label}</span>
+                        </label>
+                        <button onclick="switchTab('${task.tab}')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 shrink-0">
+                            Mở →
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Recent logs preview
+            const recentEl = document.getElementById('dash-recent-logs');
+            const top5 = appState.logs.slice(0, 5);
+            if (top5.length === 0) {
+                recentEl.innerHTML = `<p class="text-xs text-slate-400">Chưa có hoạt động nào.</p>`;
+            } else {
+                recentEl.innerHTML = top5.map(l => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
+                        <div class="flex items-center gap-2.5">
+                            ${getLogBadgeHTML(l.type)}
+                            <span class="font-bold text-slate-700 dark:text-slate-200">${escapeHtml(l.category)}</span>
+                            <span class="text-slate-500 dark:text-slate-400">${escapeHtml(l.detail)}</span>
+                        </div>
+                        <span class="text-[11px] font-mono text-slate-400 shrink-0">${l.timestamp}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleDailyTask(taskId, label) {
+            const todayStr = getTodayStr();
+            if (!appState.dailyChecks[todayStr]) appState.dailyChecks[todayStr] = [];
+            const idx = appState.dailyChecks[todayStr].indexOf(taskId);
+            if (idx === -1) {
+                appState.dailyChecks[todayStr].push(taskId);
+                logActivity('DAILY', 'Mục tiêu ngày', `Hoàn thành: ${label}`, { taskId });
+            } else {
+                appState.dailyChecks[todayStr].splice(idx, 1);
+                logActivity('DAILY', 'Mục tiêu ngày', `Bỏ đánh dấu: ${label}`, { taskId }, true);
+            }
+            saveState();
+            updateAllCountsAndDashboard();
+        }
+
+        /* =========================================================================
+           7. PARTS (1 - 7) MODULE
+           ========================================================================= */
+        let currentPartFilter = 'all';
+
+        function filterParts(filter) {
+            currentPartFilter = filter;
+            document.querySelectorAll('.part-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'part-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white';
+                } else {
+                    btn.className = 'part-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                }
+            });
+            renderPartsGrid();
+        }
+
+        function renderPartsGrid() {
+            const grid = document.getElementById('parts-grid');
+            if (!grid) return;
+            const list = TOEIC_PARTS.filter(p => currentPartFilter === 'all' || p.skill === currentPartFilter);
+
+            grid.innerHTML = list.map(p => {
+                const isStudied = appState.studiedParts.includes(p.id);
+                const isListening = p.skill === 'listening';
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border ${isStudied ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase px-2.5 py-1 rounded-full ${isListening ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'}">
+                                    <i class="fa-solid ${isListening ? 'fa-headphones' : 'fa-book-open'}"></i> ${isListening ? 'Listening' : 'Reading'} • ${p.realCount}
+                                </span>
+                                <span class="text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-lg">
+                                    Mục tiêu: ${p.target650}
+                                </span>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">${p.title}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Nguồn chuẩn hóa: ${p.sources}</p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                ${p.tips.map(t => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 shrink-0 text-xs"></i><span>${t}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                            <button onclick="markPartStudied('${p.id}', '${p.title.replace(/'/g, "\\'")}')" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${isStudied ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'}">
+                                <i class="fa-solid ${isStudied ? 'fa-check-circle' : 'fa-bookmark'}"></i>
+                                ${isStudied ? 'Đã ôn Part này' : 'Đánh dấu đã ôn'}
+                            </button>
+                            <button onclick="launchTestById('${p.linkedTestId}')" class="flex-1 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-play"></i> Thực hành ngay
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function markPartStudied(partId, title) {
+            const idx = appState.studiedParts.indexOf(partId);
+            if (idx === -1) {
+                appState.studiedParts.push(partId);
+                logActivity('PART', title, `Đã hoàn thành ôn lý thuyết & chiến thuật ${title}`, { partId });
+            } else {
+                appState.studiedParts.splice(idx, 1);
+                showToast(`Đã bỏ đánh dấu ${title}`, 'info');
+            }
+            saveState();
+            renderPartsGrid();
+            updateAllCountsAndDashboard();
+        }
+
+        /* =========================================================================
+           8. TOPICS: VOCABULARY FLASHCARDS & GRAMMAR MODULES
+           ========================================================================= */
+        function getLevelBadgeHTML(level) {
+            const styles = {
+                '0-350': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+                '350-500': 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
+                '500-650+': 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300'
+            };
+            return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${styles[level] || styles['500-650+']}">${level}</span>`;
+        }
+
+        function switchTopicSubTab(sub) {
+            const vocabPanel = document.getElementById('topic-vocab-panel');
+            const gramPanel = document.getElementById('topic-grammar-panel');
+            const btnVocab = document.getElementById('subtab-vocab');
+            const btnGram = document.getElementById('subtab-grammar');
+
+            if (sub === 'vocab') {
+                vocabPanel.classList.remove('hidden');
+                gramPanel.classList.add('hidden');
+                btnVocab.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-colors';
+                btnGram.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors';
+            } else {
+                vocabPanel.classList.add('hidden');
+                gramPanel.classList.remove('hidden');
+                btnGram.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-colors';
+                btnVocab.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors';
+            }
+        }
+
+        function toggleVocabQuizMode() {
+            hideVocabMeaning = !hideVocabMeaning;
+            const btn = document.getElementById('btn-vocab-quiz-mode');
+            if (hideVocabMeaning) {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold shadow-sm flex items-center gap-1.5';
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> <span>Đang ẩn nghĩa (Nhấn để hiện)</span>';
+            } else {
+                btn.className = 'px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition-colors flex items-center gap-1.5';
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> <span>Chế độ Ẩn nghĩa (Tự dò)</span>';
+            }
+            renderVocabSection();
+        }
+
+        function revealSingleCard(cardId) {
+            const el = document.getElementById('mean-' + cardId);
+            if (el) el.classList.toggle('blur-sm');
+        }
+
+        function selectVocabLevel(lvl) {
+            activeVocabLevel = lvl;
+            renderVocabSection();
+        }
+
+        function selectVocabStatus(status) {
+            activeVocabStatus = status;
+            renderVocabSection();
+        }
+
+        function renderVocabSection() {
+            // Level pills
+            const levels = [
+                { key: 'ALL', label: 'Tất cả mốc' },
+                { key: '0-350', label: '0–350' },
+                { key: '350-500', label: '350–500' },
+                { key: '500-650+', label: '500–650+' }
+            ];
+            const lvlEl = document.getElementById('vocab-level-pills');
+            if (lvlEl) {
+                lvlEl.innerHTML = levels.map(l => `
+                    <button onclick="selectVocabLevel('${l.key}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeVocabLevel === l.key ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                        ${l.label}
+                    </button>
+                `).join('');
+            }
+
+            // Category pills
+            const cats = ['Tất cả', ...new Set(VOCAB_DATA.map(v => v.cat))];
+            const pillsEl = document.getElementById('vocab-category-pills');
+            pillsEl.innerHTML = cats.map(c => {
+                const catCount = c === 'Tất cả' ? VOCAB_DATA.length : VOCAB_DATA.filter(v => v.cat === c).length;
+                return `
+                    <button onclick="selectVocabCategory('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${activeVocabCat === c ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                        ${c} <span class="opacity-75 font-semibold">(${catCount})</span>
+                    </button>
+                `;
+            }).join('');
+
+            const search = (document.getElementById('vocab-search-input')?.value || '').toLowerCase().trim();
+            const filtered = VOCAB_DATA.filter(v => {
+                const matchCat = activeVocabCat === 'Tất cả' || v.cat === activeVocabCat;
+                const matchLvl = activeVocabLevel === 'ALL' || v.level === activeVocabLevel;
+                const isMastered = appState.masteredVocab.includes(v.id);
+                const matchStatus = activeVocabStatus === 'ALL' || (activeVocabStatus === 'MASTERED' && isMastered) || (activeVocabStatus === 'UNMASTERED' && !isMastered);
+                const matchSearch = !search || v.word.toLowerCase().includes(search) || v.mean.toLowerCase().includes(search) || v.cat.toLowerCase().includes(search);
+                return matchCat && matchLvl && matchStatus && matchSearch;
+            });
+
+            const masteredInView = filtered.filter(v => appState.masteredVocab.includes(v.id)).length;
+            const countEl = document.getElementById('vocab-result-count');
+            if (countEl) countEl.textContent = `Hiển thị ${filtered.length} / ${VOCAB_DATA.length} từ vựng (Đã thuộc ${masteredInView}/${filtered.length} từ trong danh sách này)`;
+
+            const grid = document.getElementById('vocab-cards-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-400">Không tìm thấy từ vựng phù hợp với bộ lọc hiện tại.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(v => {
+                const mastered = appState.masteredVocab.includes(v.id);
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border ${mastered ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/20 dark:bg-emerald-950/10' : 'border-slate-200 dark:border-slate-800'} shadow-sm flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${getLevelBadgeHTML(v.level)}
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${v.cat}</span>
+                                </div>
+                                <button onclick="speakVocabById('${v.id}', false)" class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 flex items-center justify-center transition-colors shrink-0" title="Nghe phát âm">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-baseline gap-2 flex-wrap">
+                                <h4 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300">${v.word}</h4>
+                                <span class="text-xs font-mono text-slate-400">${v.ipa}</span>
+                                <span class="text-xs italic text-slate-500">(${v.pos})</span>
+                            </div>
+                            <div id="mean-${v.id}" onclick="${hideVocabMeaning ? `revealSingleCard('${v.id}')` : ''}" class="mt-2 transition-all ${hideVocabMeaning ? 'blur-sm cursor-pointer select-none' : ''}" title="${hideVocabMeaning ? 'Nhấn để xem/ẩn nghĩa' : ''}">
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-100">${v.mean}</p>
+                                <div class="mt-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                                    <div class="flex items-start justify-between gap-2 italic">
+                                        <span>"${v.ex}"</span>
+                                        <button onclick="event.stopPropagation(); speakVocabById('${v.id}', true)" class="text-indigo-500 hover:text-indigo-700 shrink-0 mt-0.5" title="Nghe câu ví dụ">
+                                            <i class="fa-solid fa-play-circle"></i>
+                                        </button>
+                                    </div>
+                                    ${v.exVi ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 not-italic">→ ${v.exVi}</p>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleMasteredVocab('${v.id}')" class="w-full py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${mastered ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-900/40 text-slate-700 dark:text-slate-200 hover:text-indigo-600'}">
+                            <i class="fa-solid ${mastered ? 'fa-check' : 'fa-plus'}"></i>
+                            ${mastered ? 'Đã thuộc từ này' : 'Đánh dấu đã thuộc'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function speakVocabById(id, isExample) {
+            const item = VOCAB_DATA.find(v => v.id === id);
+            if (!item) return;
+            speakText(isExample ? item.ex : item.word);
+        }
+
+        function selectVocabCategory(cat) {
+            activeVocabCat = cat;
+            renderVocabSection();
+        }
+
+        function toggleMasteredVocab(id) {
+            const item = VOCAB_DATA.find(v => v.id === id);
+            if (!item) return;
+            const idx = appState.masteredVocab.indexOf(id);
+            if (idx === -1) {
+                appState.masteredVocab.push(id);
+                logActivity('VOCAB', `Từ vựng (${item.level})`, `Đã thuộc từ "${item.word}" — ${item.mean}`, { vocabId: id, word: item.word, level: item.level });
+            } else {
+                appState.masteredVocab.splice(idx, 1);
+                showToast(`Đã bỏ đánh dấu từ "${item.word}"`, 'info');
+            }
+            saveState();
+            renderVocabSection();
+            updateAllCountsAndDashboard();
+        }
+
+        function selectGrammarLevel(lvl) {
+            activeGrammarLevel = lvl;
+            renderGrammarSection();
+        }
+
+        function renderGrammarSection() {
+            const levels = [
+                { key: 'ALL', label: 'Tất cả (14 chuyên đề)' },
+                { key: '0-350', label: 'Chặng 1: 0–350 (4 bài)' },
+                { key: '350-500', label: 'Chặng 2: 350–500 (5 bài)' },
+                { key: '500-650+', label: 'Chặng 3: 500–650+ (5 bài)' }
+            ];
+            const lvlEl = document.getElementById('grammar-level-pills');
+            if (lvlEl) {
+                lvlEl.innerHTML = levels.map(l => `
+                    <button onclick="selectGrammarLevel('${l.key}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeGrammarLevel === l.key ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                        ${l.label}
+                    </button>
+                `).join('');
+            }
+
+            const filtered = activeGrammarLevel === 'ALL' ? GRAMMAR_MODULES : GRAMMAR_MODULES.filter(g => g.level === activeGrammarLevel);
+            const container = document.getElementById('grammar-modules-list');
+
+            container.innerHTML = filtered.map(g => {
+                const studied = appState.studiedGrammar.includes(g.id);
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border ${studied ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                ${getLevelBadgeHTML(g.level)}
+                                ${studied ? '<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check-circle mr-1"></i>Đã nắm vững</span>' : ''}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100">${g.title}</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${g.summary}</p>
+                            </div>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                ${g.rules.map(r => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">•</span><span>${r}</span></li>`).join('')}
+                            </ul>
+                            ${g.examples && g.examples.length ? `
+                                <div class="space-y-2 pt-1">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-quote-left mr-1"></i>Ví dụ cụ thể & Phân tích</p>
+                                    ${g.examples.map(ex => `
+                                        <div class="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 text-xs space-y-1">
+                                            <p class="font-semibold text-slate-800 dark:text-slate-100">"${ex.en}"</p>
+                                            <p class="text-slate-500 dark:text-slate-400">Dịch: ${ex.vi}</p>
+                                            <p class="text-indigo-700 dark:text-indigo-300 font-medium"><i class="fa-solid fa-arrow-right mr-1"></i>${ex.note}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-800 dark:text-amber-200">
+                                <strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bẫy hay gặp:</strong> ${g.trap}
+                            </div>
+                        </div>
+                        <button onclick="toggleGrammarStudied('${g.id}')" class="w-full py-2.5 rounded-xl text-xs font-bold transition-colors ${studied ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}">
+                            ${studied ? 'Đã hoàn thành chuyên đề (Nhấn để hủy)' : 'Đánh dấu đã nắm vững chuyên đề này'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleGrammarStudied(id) {
+            const g = GRAMMAR_MODULES.find(item => item.id === id);
+            if (!g) return;
+            const idx = appState.studiedGrammar.indexOf(id);
+            if (idx === -1) {
+                appState.studiedGrammar.push(id);
+                logActivity('GRAMMAR', `Ngữ pháp (${g.level})`, `Đã ôn xong: ${g.title}`, { grammarId: id, level: g.level });
+            } else {
+                appState.studiedGrammar.splice(idx, 1);
+                showToast('Đã bỏ đánh dấu chuyên đề ngữ pháp', 'info');
+            }
+            saveState();
+            renderGrammarSection();
+            updateAllCountsAndDashboard();
+        }
+
+        /* =========================================================================
+           9. TEST ENGINE (TIMER, AUDIO TTS, SVG SCENES, GRADING)
+           ========================================================================= */
+        function selectTestLevel(lvl) {
+            activeTestLevel = lvl;
+            renderTestSelector();
+        }
+
+        function renderTestSelector() {
+            const levels = [
+                { key: 'ALL', label: `Tất cả (${TESTS_DB.length})` },
+                { key: '0-350', label: '0–350' },
+                { key: '350-500', label: '350–500' },
+                { key: '500-650+', label: '500–650+' }
+            ];
+            const lvlEl = document.getElementById('test-level-pills');
+            if (lvlEl) {
+                lvlEl.innerHTML = levels.map(l => `
+                    <button onclick="selectTestLevel('${l.key}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${activeTestLevel === l.key ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                        ${l.label}
+                    </button>
+                `).join('');
+            }
+
+            const filteredTests = activeTestLevel === 'ALL' ? TESTS_DB : TESTS_DB.filter(t => t.level === activeTestLevel);
+            const grid = document.getElementById('test-list-grid');
+            grid.innerHTML = filteredTests.map(t => {
+                const attempts = appState.testHistory.filter(h => h.testId === t.id);
+                const best = attempts.length ? Math.max(...attempts.map(a => a.percent)) : null;
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">${t.badge}</span>
+                                <span class="text-xs font-mono text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${Math.round(t.durationSec / 60)} phút</span>
+                            </div>
+                            <h3 class="font-bold text-lg">${t.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">${t.desc}</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold ${best !== null ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
+                                ${best !== null ? `Cao nhất: ${best}% (${attempts.length} lần)` : 'Chưa làm lần nào'}
+                            </span>
+                            <button onclick="startTest('${t.id}')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors">
+                                Bắt đầu làm bài →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render test history
+            const histEl = document.getElementById('test-history-list');
+            if (appState.testHistory.length === 0) {
+                histEl.innerHTML = `<p class="text-xs text-slate-400">Chưa có lịch sử làm bài test. Hãy thử bài Mini-Test đầu tiên!</p>`;
+            } else {
+                histEl.innerHTML = appState.testHistory.slice(0, 10).map(h => `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
+                        <div>
+                            <p class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(h.title)}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${h.date} • Thời gian làm: ${h.durationUsed}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full font-bold ${h.percent >= 70 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300'}">
+                                ${h.correct}/${h.total} câu (${h.percent}%)
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function launchTestById(testId) {
+            switchTab('tests');
+            startTest(testId);
+        }
+
+        function startTest(testId) {
+            const test = TESTS_DB.find(t => t.id === testId);
+            if (!test) return;
+
+            activeTest = test;
+            userAnswers = {};
+            testSubmitted = false;
+            timeLeftSec = test.durationSec;
+
+            document.getElementById('test-selector-screen').classList.add('hidden');
+            document.getElementById('test-active-screen').classList.remove('hidden');
+            document.getElementById('test-result-banner').classList.add('hidden');
+            document.getElementById('btn-submit-test').classList.remove('hidden');
+            document.getElementById('active-test-badge').textContent = test.badge;
+            document.getElementById('active-test-title').textContent = test.title;
+
+            renderActiveTestQuestions();
+            startTimer();
+            logActivity('TEST', 'Bắt đầu Test', `Mở bài "${test.title}"`, { testId: test.id }, true);
+        }
+
+        function renderSceneSVG(sceneKey) {
+            if (sceneKey === 'office-meeting') {
+                return `
+                <svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+                    <!-- Room Wall & Whiteboard -->
+                    <rect x="0" y="0" width="400" height="115" fill="#e2e8f0"/>
+                    <rect x="120" y="18" width="160" height="65" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                    <polyline points="140,65 170,45 200,55 245,32" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Conference Table -->
+                    <ellipse cx="200" cy="135" rx="125" ry="30" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <!-- Laptops on table -->
+                    <rect x="145" y="122" width="28" height="16" rx="2" fill="#475569"/>
+                    <rect x="225" y="122" width="28" height="16" rx="2" fill="#475569"/>
+                    <!-- People gathered around table -->
+                    <circle cx="110" cy="95" r="14" fill="#6366f1"/>
+                    <path d="M90,132 Q110,108 130,132 Z" fill="#4338ca"/>
+                    <circle cx="200" cy="88" r="14" fill="#0ea5e9"/>
+                    <path d="M180,120 Q200,98 220,120 Z" fill="#0284c7"/>
+                    <circle cx="290" cy="95" r="14" fill="#10b981"/>
+                    <path d="M270,132 Q290,108 310,132 Z" fill="#059669"/>
+                </svg>`;
+            }
+            if (sceneKey === 'warehouse') {
+                return `
+                <svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+                    <rect x="0" y="0" width="400" height="180" fill="#f1f5f9"/>
+                    <!-- Metal Shelving Frame -->
+                    <rect x="45" y="20" width="10" height="145" fill="#475569"/>
+                    <rect x="345" y="20" width="10" height="145" fill="#475569"/>
+                    <rect x="45" y="65" width="310" height="7" fill="#64748b"/>
+                    <rect x="45" y="115" width="310" height="7" fill="#64748b"/>
+                    <rect x="45" y="160" width="310" height="7" fill="#64748b"/>
+                    <!-- Neatly Arranged Cardboard Boxes -->
+                    <rect x="70" y="33" width="48" height="32" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+                    <rect x="130" y="33" width="48" height="32" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+                    <rect x="220" y="33" width="55" height="32" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+                    <rect x="85" y="80" width="55" height="35" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+                    <rect x="155" y="80" width="55" height="35" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                    <rect x="240" y="80" width="60" height="35" rx="3" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+                    <rect x="75" y="128" width="65" height="32" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                    <rect x="165" y="128" width="65" height="32" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+                    <rect x="255" y="128" width="65" height="32" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                </svg>`;
+            }
+            if (sceneKey === 'cafe-laptop') {
+                return `
+                <svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-amber-50 dark:bg-slate-800">
+                    <rect x="0" y="0" width="400" height="125" fill="#fef3c7"/>
+                    <!-- Wooden Cafe Table -->
+                    <rect x="0" y="120" width="400" height="60" fill="#b45309"/>
+                    <rect x="0" y="120" width="400" height="8" fill="#92400e"/>
+                    <!-- Open Laptop -->
+                    <rect x="85" y="45" width="125" height="80" rx="5" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+                    <rect x="93" y="53" width="109" height="64" rx="2" fill="#38bdf8" opacity="0.25"/>
+                    <line x1="103" y1="68" x2="180" y2="68" stroke="#e2e8f0" stroke-width="3"/>
+                    <line x1="103" y1="80" x2="165" y2="80" stroke="#94a3b8" stroke-width="3"/>
+                    <line x1="103" y1="92" x2="190" y2="92" stroke="#94a3b8" stroke-width="3"/>
+                    <polygon points="75,125 220,125 232,140 63,140" fill="#64748b"/>
+                    <!-- Coffee Cup & Steam -->
+                    <path d="M275,92 Q280,82 275,74" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M287,92 Q292,82 287,74" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="260" y="98" width="42" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                    <path d="M302,106 C316,106 316,126 302,126" fill="none" stroke="#cbd5e1" stroke-width="3.5"/>
+                    <ellipse cx="281" cy="136" rx="30" ry="5" fill="#e2e8f0"/>
+                </svg>`;
+            }
+            if (sceneKey === 'airport-gate') {
+                return `
+                <svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-sky-100 dark:bg-slate-800">
+                    <!-- Sky & Runway -->
+                    <rect x="0" y="0" width="400" height="105" fill="#bae6fd"/>
+                    <rect x="0" y="105" width="400" height="75" fill="#94a3b8"/>
+                    <!-- Parked Airplane outside window -->
+                    <ellipse cx="215" cy="95" rx="85" ry="14" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                    <polygon points="130,95 112,62 142,84" fill="#4f46e5"/>
+                    <polygon points="200,98 240,115 255,112 228,96" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+                    <!-- Terminal Window Frame -->
+                    <line x1="133" y1="0" x2="133" y2="180" stroke="#334155" stroke-width="6"/>
+                    <line x1="266" y1="0" x2="266" y2="180" stroke="#334155" stroke-width="6"/>
+                    <rect x="0" y="148" width="400" height="32" fill="#475569"/>
+                    <!-- Gate Sign -->
+                    <rect x="20" y="14" width="76" height="24" rx="4" fill="#1e293b"/>
+                    <text x="31" y="30" fill="#facc15" font-family="sans-serif" font-size="12" font-weight="bold">GATE 15</text>
+                </svg>`;
+            }
+            return '';
+        }
+
+        function renderActiveTestQuestions() {
+            const container = document.getElementById('test-questions-container');
+            container.innerHTML = activeTest.questions.map((q, idx) => {
+                const chosen = userAnswers[idx];
+                const isListening = q.type === 'listening' || q.type === 'listening-photo';
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Câu ${idx + 1} • ${q.part}</span>
+                            ${testSubmitted ? (chosen === q.answer
+                                ? '<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Chính xác</span>'
+                                : '<span class="text-xs font-bold text-rose-600 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i>Chưa đúng</span>') : ''}
+                        </div>
+
+                        ${q.svgScene ? `<div class="py-1">${renderSceneSVG(q.svgScene)}</div>` : ''}
+
+                        ${q.passage ? `<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line font-normal text-slate-700 dark:text-slate-200">${escapeHtml(q.passage)}</div>` : ''}
+
+                        ${isListening ? `
+                            <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <button onclick="speakText(${JSON.stringify(q.audioScript).replace(/"/g, '&quot;')})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+                                        <i class="fa-solid fa-volume-high"></i> Phát Audio Câu ${idx + 1}
+                                    </button>
+                                    <button onclick="stopSpeech()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">
+                                        <i class="fa-solid fa-stop"></i> Dừng
+                                    </button>
+                                </div>
+                                <span class="text-[11px] text-indigo-600 dark:text-indigo-300 font-medium">Giọng đọc tiếng Anh (Web Speech API)</span>
+                            </div>
+                        ` : ''}
+
+                        <p class="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100">${escapeHtml(q.prompt)}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${q.options.map((opt, optIdx) => {
+                                let styleClass = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-white dark:bg-slate-900';
+                                if (!testSubmitted && chosen === optIdx) {
+                                    styleClass = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 ring-2 ring-indigo-500/30';
+                                } else if (testSubmitted) {
+                                    if (optIdx === q.answer) {
+                                        styleClass = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold';
+                                    } else if (chosen === optIdx && chosen !== q.answer) {
+                                        styleClass = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200';
+                                    }
+                                }
+                                const letter = ['A', 'B', 'C', 'D'][optIdx];
+                                return `
+                                    <button ${testSubmitted ? 'disabled' : ''} onclick="selectAnswer(${idx}, ${optIdx})" class="p-3.5 rounded-xl border text-left text-xs sm:text-sm transition-all flex items-center gap-3 ${styleClass}">
+                                        <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${chosen === optIdx ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${letter}</span>
+                                        <span>${escapeHtml(opt)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${testSubmitted ? `
+                            <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2 text-xs sm:text-sm">
+                                ${isListening ? `<p class="text-slate-600 dark:text-slate-300"><strong><i class="fa-solid fa-file-lines mr-1 text-indigo-500"></i>Transcript:</strong> ${escapeHtml(q.audioScript)}</p>` : ''}
+                                <p class="text-emerald-700 dark:text-emerald-300"><strong><i class="fa-solid fa-lightbulb mr-1"></i>Giải thích:</strong> ${escapeHtml(q.explain)}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectAnswer(qIdx, optIdx) {
+            if (testSubmitted) return;
+            userAnswers[qIdx] = optIdx;
+            renderActiveTestQuestions();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeftSec--;
+                updateTimerDisplay();
+                if (timeLeftSec <= 0) {
+                    clearInterval(timerInterval);
+                    submitActiveTest(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(Math.max(0, timeLeftSec) / 60)).padStart(2, '0');
+            const s = String(Math.max(0, timeLeftSec) % 60).padStart(2, '0');
+            document.getElementById('test-timer').textContent = `${m}:${s}`;
+        }
+
+        function submitActiveTest(autoTimeout = false) {
+            if (!activeTest || testSubmitted) return;
+            clearInterval(timerInterval);
+            stopSpeech();
+            testSubmitted = true;
+
+            let correct = 0;
+            const total = activeTest.questions.length;
+            activeTest.questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) correct++;
+            });
+
+            const percent = Math.round((correct / total) * 100);
+            const usedSec = activeTest.durationSec - Math.max(0, timeLeftSec);
+            const usedStr = `${Math.floor(usedSec / 60)}p ${usedSec % 60}s`;
+
+            // Show Result Banner
+            document.getElementById('btn-submit-test').classList.add('hidden');
+            document.getElementById('test-result-banner').classList.remove('hidden');
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-percent').textContent = percent + '%';
+
+            let feedback = '';
+            if (percent >= 80) feedback = 'Xuất sắc! Phong độ vượt chuẩn TOEIC 650+ (tương đương band 750+).';
+            else if (percent >= 65) feedback = 'Rất tốt! Bạn đang đi đúng hướng mục tiêu 650+. Xem kỹ các câu sai bên dưới nhé.';
+            else feedback = 'Cần ôn thêm từ vựng và ngữ pháp nền. Hãy đọc kỹ giải thích & transcript từng câu bên dưới!';
+            if (autoTimeout) feedback = '[Hết giờ tự nộp] ' + feedback;
+            document.getElementById('res-feedback').textContent = feedback;
+
+            // Record into history
+            const record = {
+                id: 'TST-' + Date.now(),
+                testId: activeTest.id,
+                title: activeTest.title,
+                correct,
+                total,
+                percent,
+                date: formatNowVN(),
+                durationUsed: usedStr
+            };
+            appState.testHistory.unshift(record);
+            saveState();
+
+            logActivity('TEST', activeTest.title, `Nộp bài đạt ${correct}/${total} câu (${percent}%) trong ${usedStr}`, { correct, total, percent, durationUsed: usedStr });
+
+            renderActiveTestQuestions();
+            renderTestSelector();
+            updateAllCountsAndDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function confirmExitTest() {
+            if (testSubmitted) {
+                backToTestSelector();
+                return;
+            }
+            openModal('Thoát bài Test?', 'Bài làm hiện tại chưa được nộp và sẽ không được tính điểm. Bạn có chắc muốn thoát không?', () => {
+                clearInterval(timerInterval);
+                stopSpeech();
+                backToTestSelector();
+            });
+        }
+
+        function backToTestSelector() {
+            clearInterval(timerInterval);
+            stopSpeech();
+            activeTest = null;
+            document.getElementById('test-active-screen').classList.add('hidden');
+            document.getElementById('test-selector-screen').classList.remove('hidden');
+            renderTestSelector();
+        }
+
+        /* =========================================================================
+           10. WEB SPEECH API (ENGLISH TTS FOR LISTENING & VOCAB)
+           ========================================================================= */
+        function speakText(text) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    showToast('Trình duyệt của bạn không hỗ trợ phát âm tự động.', 'error');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = 0.92; // Clear TOEIC pacing
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                showToast('Không thể phát âm thanh trên môi trường này.', 'error');
+            }
+        }
+
+        function stopSpeech() {
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (err) {}
+        }
+
+        /* =========================================================================
+           11. LOGS TABLE, CSV EXPORT & JSON BACKUP/RESTORE
+           ========================================================================= */
+        function getLogBadgeHTML(type) {
+            const map = {
+                'TEST': 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300',
+                'PART': 'bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300',
+                'VOCAB': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+                'GRAMMAR': 'bg-violet-100 text-violet-700 dark:bg-violet-900/60 dark:text-violet-300',
+                'DAILY': 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300',
+                'SYSTEM': 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+            };
+            const cls = map[type] || map['SYSTEM'];
+            return `<span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${cls}">${type}</span>`;
+        }
+
+        function renderLogsTable() {
+            const filterType = document.getElementById('log-filter-type')?.value || 'ALL';
+            const searchTxt = (document.getElementById('log-search-input')?.value || '').toLowerCase().trim();
+
+            const filtered = appState.logs.filter(l => {
+                const matchType = filterType === 'ALL' || l.type === filterType;
+                const matchSearch = !searchTxt || l.category.toLowerCase().includes(searchTxt) || l.detail.toLowerCase().includes(searchTxt);
+                return matchType && matchSearch;
+            });
+
+            const tbody = document.getElementById('logs-table-body');
+            if (!tbody) return;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">Không tìm thấy bản ghi thao tác nào.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(l => `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${l.timestamp}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">${getLogBadgeHTML(l.type)}</td>
+                    <td class="py-3 px-4 font-semibold text-xs text-slate-700 dark:text-slate-200 whitespace-nowrap">${escapeHtml(l.category)}</td>
+                    <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(l.detail)}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        ${l.synced
+                            ? '<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-cloud-check mr-1"></i>Đã gửi</span>'
+                            : '<span class="text-[11px] font-medium text-slate-400"><i class="fa-solid fa-hard-drive mr-1"></i>Local</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function exportLogsCSV() {
+            if (appState.logs.length === 0) {
+                showToast('Chưa có nhật ký để xuất!', 'error');
+                return;
+            }
+            const headers = ['ID', 'ThoiGian', 'Loai', 'DanhMuc', 'ChiTiet', 'DaDongBoSheet'];
+            const rows = appState.logs.map(l => [
+                l.id, l.timestamp, l.type, l.category, l.detail, l.synced ? 'Yes' : 'No'
+            ].map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','));
+
+            // UTF-8 BOM for proper Vietnamese display in Excel
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            downloadBlob(csvContent, `TOEIC_650_Logs_${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
+            showToast('Đã tải xuống tệp CSV Nhật ký!', 'success');
+        }
+
+        function exportFullBackupJSON() {
+            const jsonStr = JSON.stringify(appState, null, 2);
+            downloadBlob(jsonStr, `TOEIC_650_Backup_${getTodayStr()}.json`, 'application/json');
+            showToast('Đã sao lưu toàn bộ tiến độ học tập (JSON)!', 'success');
+        }
+
+        function importFullBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data.logs || !Array.isArray(data.logs)) {
+                        throw new Error('Định dạng tệp không hợp lệ.');
+                    }
+                    appState = { ...appState, ...data };
+                    saveState();
+                    initAllViews();
+                    showToast('Khôi phục dữ liệu học tập thành công!', 'success');
+                } catch (err) {
+                    showToast('Tệp JSON không hợp lệ hoặc bị lỗi!', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function askClearLogs() {
+            openModal('Xóa toàn bộ nhật ký thao tác?', 'Hành động này sẽ xóa danh sách nhật ký thao tác trên trình duyệt (tiến độ từ vựng & bài test vẫn giữ nguyên). Nên xuất CSV/JSON trước khi xóa.', () => {
+                appState.logs = [];
+                saveState();
+                logActivity('SYSTEM', 'Quản trị log', 'Đã dọn dẹp nhật ký thao tác cũ', {}, true);
+                renderLogsTable();
+                updateAllCountsAndDashboard();
+                showToast('Đã làm sạch nhật ký thao tác.', 'info');
+            });
+        }
+
+        function downloadBlob(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function copyGasCode() {
+            const code = document.getElementById('gas-code-block').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép mã Google Apps Script!', 'success');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng bôi đen thủ công.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        /* =========================================================================
+           12. UI HELPERS: CUSTOM MODAL, TOAST, ESCAPE HTML
+           ========================================================================= */
+        function openModal(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            modalConfirmCallback = onConfirm;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modalConfirmCallback = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (typeof modalConfirmCallback === 'function') {
+                modalConfirmCallback();
+            }
+            closeModal();
+        });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-900 dark:bg-indigo-600 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-bell'}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => {
+                el.classList.remove('translate-y-2', 'opacity-0');
+            });
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* =========================================================================
+           13. INITIALIZATION
+           ========================================================================= */
+        function initAllViews() {
+            const tasks = [
+                updateSyncIndicator,
+                updateAllCountsAndDashboard,
+                renderPartsGrid,
+                renderVocabSection,
+                renderGrammarSection,
+                renderTestSelector,
+                renderLogsTable
+            ];
+            tasks.forEach(fn => {
+                try {
+                    fn();
+                } catch (err) {
+                    console.error('Lỗi khởi tạo giao diện:', fn.name, err);
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initAllViews();
+            switchTab('dashboard');
+        });
+    </script>
+</body>
+</html>
